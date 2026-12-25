@@ -1,0 +1,57 @@
+{
+  "id": "jobs-cz-4dc3d1fe",
+  "source": "jobs-cz",
+  "source_ref": "4dc3d1fe-54b1-41b9-a6bc-8b39a31d66fd",
+  "url": "https://beta.jobs.cz/nabidka/4dc3d1fe-54b1-41b9-a6bc-8b39a31d66fd/?rps=2233",
+  "title": "Specialista/ka infrastruktury a bezpečnosti IT",
+  "company": "GORDIC spol. s r.o.",
+  "location": "Jihlava",
+  "employment_type": "Plný úvazek, Zaměstnanec",
+  "salary": null,
+  "posted": "2026-12-04",
+  "valid_through": "2027-01-03",
+  "listing_note": "Dnešní nabídka",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "queries": [
+    "it-cz"
+  ],
+  "status": "new",
+  "detail_fetched": true,
+  "downloaded_at": "2026-12-25T23:00:10+01:00",
+  "description": "Hledáme spolehlivého a komunikativního kolegu či kolegyni, kteří se stanou klíčovou součástí našeho IT týmu a budou mít přímý vliv na fungování i další technologický rozvoj celé společnosti. Čeká Vás pestrá a smysluplná práce v oblasti IT infrastruktury, provozní bezpečnosti, automatizace a DevOps. Získáte prostor přicházet s vlastními nápady, hledat efektivnější řešení a podílet se na modernizaci našeho IT prostředí.\n\nJaká bude vaše náplň práce?\n\n- správa a rozvoj firemní IT infrastruktury\n\n- dohled nad provozem systémů včetně oblasti kybernetické bezpečnosti\n\n- aktivní spolupráce s uživateli a jednotlivými útvary společnosti při rozvoji a optimalizaci ICT služeb\n\n- účast na zajímavých IT projektech, zavádění nových technologií a hledání inovativních řešení\n\nMůžete o sobě potvrdit následující?\n\n- máte zájem o oblast ICT a chuť učit se nové technologie\n\n- orientujete se v IT infrastruktuře, správě systémů nebo sítí\n\n- zajímá vás oblast kybernetické bezpečnosti\n\n- dokážete samostatně řešit úkoly a přemýšlet v souvislostech\n\n- zkušenosti na obdobné pozici jsou výhodou, ne podmínkou\n\n- řidičský průkaz skupiny B výhodou\n\nProč začít právě ve společnosti Gordic ?\n\n- naší vizí je bezpečná a propojená společnost\n\n- jsme jednou z největších českých softwarových firem\n\n- působíme přes 30 let na trhu IT\n\n- náš software využívá více než 6000 organizací\n\n- základem je pro nás slušnost, loajalita a optimismus\n\n- klademe důraz na spolupráci, nápomocnost a ohleduplnost\n\n- dáme vám prostor pro seberealizaci\n\nCo na vás čeká?\n\n- nadstandardní zázemí prosperující a stabilní české rodinné firmy\n\n- podpora vzdělávání, odborné konference a školení\n\n- 5 týdnů dovolené\n\n- motivační systém odměn\n\n- prostor pro profesní růst a seberealizaci\n\n- spolupráce se špičkami v oboru IT, kybernetické bezpečnosti a etickými hackery",
+  "notes": [],
+  "responses": [],
+  "status_history": [],
+  "jobposting": {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    "title": "Specialista/ka infrastruktury a bezpečnosti IT",
+    "description": "<p>Hledáme spolehlivého a komunikativního kolegu či kolegyni, kteří se stanou klíčovou součástí našeho IT týmu a budou mít přímý vliv na fungování i další technologický rozvoj celé společnosti. Čeká Vás pestrá a smysluplná práce v oblasti IT infrastruktury, provozní bezpečnosti, automatizace a DevOps. Získáte prostor přicházet s vlastními nápady, hledat efektivnější řešení a podílet se na modernizaci našeho IT prostředí.</p>\n<p><strong>Jaká bude vaše náplň práce?</strong></p>\n<ul>\n<li>správa a rozvoj firemní IT infrastruktury</li>\n<li>dohled nad provozem systémů včetně oblasti kybernetické bezpečnosti</li>\n<li>aktivní spolupráce s uživateli a jednotlivými útvary společnosti při rozvoji a optimalizaci ICT služeb</li>\n<li>účast na zajímavých IT projektech, zavádění nových technologií a hledání inovativních řešení</li>\n</ul>\n<p><strong> Můžete o sobě potvrdit následující?</strong></p>\n<ul>\n<li>máte zájem o oblast ICT a chuť učit se nové technologie</li>\n<li>orientujete se v IT infrastruktuře, správě systémů nebo sítí</li>\n<li>zajímá vás oblast kybernetické bezpečnosti</li>\n<li>dokážete samostatně řešit úkoly a přemýšlet v souvislostech</li>\n<li>zkušenosti na obdobné pozici jsou výhodou, ne podmínkou</li>\n<li>řidičský průkaz skupiny B výhodou</li>\n</ul>\n<p><strong>Proč začít právě ve společnosti Gordic ?</strong></p>\n<ul>\n<li>naší vizí je bezpečná a propojená společnost</li>\n<li>jsme jednou z největších českých softwarových firem</li>\n<li>působíme přes 30 let na trhu IT</li>\n<li>náš software využívá více než 6000 organizací</li>\n<li>základem je pro nás slušnost, loajalita a optimismus</li>\n<li>klademe důraz na spolupráci, nápomocnost a ohleduplnost</li>\n<li>dáme vám prostor pro seberealizaci</li>\n</ul>\n<p><strong>Co na vás čeká?</strong></p>\n<ul>\n<li>nadstandardní zázemí prosperující a stabilní české rodinné firmy</li>\n<li>podpora vzdělávání, odborné konference a školení</li>\n<li>5 týdnů dovolené</li>\n<li>motivační systém odměn</li>\n<li>prostor pro profesní růst a seberealizaci</li>\n<li>spolupráce se špičkami v oboru IT, kybernetické bezpečnosti a etickými hackery</li>\n</ul>",
+    "identifier": {
+      "@type": "PropertyValue",
+      "name": "GORDIC spol. s r.o.",
+      "value": "7mppe5"
+    },
+    "datePosted": "2026-12-04T15:27:38.972632+01:00",
+    "validThrough": "2027-01-03T23:59:59.999+01:00T23:59",
+    "employmentType": [
+      "FULL_TIME",
+      "EMPLOYEE"
+    ],
+    "hiringOrganization": {
+      "@type": "Organization",
+      "name": "GORDIC spol. s r.o."
+    },
+    "jobLocation": {
+      "@type": "Place",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Erbenova",
+        "addressLocality": "Jihlava",
+        "postalCode": "58601",
+        "addressCountry": "CZE"
+      }
+    }
+  }
+}

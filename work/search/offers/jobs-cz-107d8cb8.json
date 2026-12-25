@@ -1,0 +1,67 @@
+{
+  "id": "jobs-cz-107d8cb8",
+  "source": "jobs-cz",
+  "source_ref": "107d8cb8-5f2f-458c-a064-5ee9426fd436",
+  "url": "https://beta.jobs.cz/firma/27mhx3-radio-free-europe-radio-liberty-radio-svobodna-evropa-inc/nabidka/107d8cb8-5f2f-458c-a064-5ee9426fd436/?rps=2233",
+  "title": "(Senior) Technical Product Manager",
+  "company": "Radio Free Europe/Radio Liberty - Rádio Svobodná Evropa, Inc.",
+  "location": "Praha",
+  "employment_type": "Plný úvazek, Zaměstnanec",
+  "salary": "80000–110000 CZK / měsíc",
+  "posted": "2026-12-18",
+  "valid_through": "2027-01-17",
+  "listing_note": "Dnešní nabídka",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "queries": [
+    "it-cz"
+  ],
+  "status": "new",
+  "detail_fetched": true,
+  "downloaded_at": "2026-12-25T22:59:58+01:00",
+  "description": "About the Role\n\nWe are looking for a (Senior) Technical Product Manager to join our Product team at Pangea Digital.\n\nIn this role, you will shape the technical direction and roadmap of our business-critical digital platforms, including content management systems, distribution services, media streaming, and resilient content delivery solutions.\n\nYou will work closely with product managers, engineers, architects, and DevOps teams to translate business needs into scalable, secure, and reliable technical solutions. Your expertise will help ensure our platforms continue to evolve, supporting the delivery of independent journalism to audiences around the world.\n\nThis is an exciting opportunity for a technically skilled product professional who enjoys connecting business strategy with technology and driving meaningful improvements across complex digital platforms.\n\nWhat You'll Do\n\n- Own and drive the technical product roadmap for key digital platforms, aligning technical priorities with business objectives.\n\n- Collaborate with engineering and product teams to translate business requirements into feasible technical solutions.\n\n- Act as the key link between product and engineering teams, supporting technical scoping, effort estimation, and risk assessment.\n\n- Oversee the evolution of content management systems, APIs, distribution services, and multimedia platforms.\n\n- Drive improvements in content distribution, including public and partner APIs, RSS feeds, and podcast delivery.\n\n- Shape the roadmap for media processing and streaming technologies, including live and on-demand content delivery.\n\n- Support the development of resilient content delivery solutions, including censorship circumvention technologies and alternative distribution methods.\n\n- Evaluate new technologies, frameworks, hosting solutions, and third-party integrations to improve platform performance, scalability, and security.\n\n- Collaborate with engineering teams to establish technical standards and balance new feature development with technical debt reduction.\n\n- Support release planning, identify technical dependencies, and help mitigate delivery risks.\n\n- Work closely with QA, DevOps, and Security teams to ensure platform reliability, testing quality, and compliance with security requirements.\n\n- Monitor emerging technologies and industry trends to identify opportunities for innovation and continuous improvement.\n\nWhat We're Looking For\n\nRequired:\n\n- 5–8 years of experience in technical product management, software architecture, platform engineering, or a related field.\n\n- Proven experience with large-scale content management platforms, APIs, content syndication, and multimedia distribution systems.\n\n- Strong understanding of software architecture, API design, and distributed systems.\n\n- Ability to translate business requirements into scalable, secure, and maintainable technical solutions.\n\n- Experience managing technical product roadmaps, prioritizing development initiatives, and balancing business needs with technical constraints.\n\n- Proficiency in Agile methodologies, backlog management, and technical documentation.\n\n- Experience working with cross-functional teams, including developers, architects, product managers, and infrastructure specialists.\n\n- Strong analytical, problem-solving, and prioritization skills.\n\n- Excellent stakeholder management, communication, and presentation skills.\n\n- A collaborative mindset focused on knowledge sharing, continuous improvement, and empowering teams.\n\n- Proficiency in English, both written and spoken.\n\nNice to Have:\n\n- Master's degree in Computer Science, Software Engineering, Information Technology, or a related field.\n\n- Experience with content delivery networks (CDNs), including multi-CDN environments, and cloud platforms such as Azure.\n\n- Familiarity with media streaming technologies, including HLS/DASH, transcoding, and live or on-demand delivery.\n\n- Knowledge of censorship circumvention technologies and resilient content delivery strategies.\n\n- Understanding of cybersecurity best practices and data protection requirements, including GDPR.\n\n- Familiarity with AI-powered personalization, analytics integration, and performance optimization.\n\n- Working knowledge of Czech or another language spoken in the RFE/RL broadcast region.\n\nWhat We Offer\n\n- The opportunity to contribute to a mission-driven international media organization.\n\n- Meaningful work that supports independent journalism and press freedom worldwide.\n\n- Professional development and certification opportunities.\n\n- An international and inclusive work environment.\n\n- Flexible working arrangements and a supportive team culture.\n\n- Competitive employee benefits package.\n\nInterested?\n\nIf you are passionate about technology, enjoy shaping complex digital platforms, and want to make a meaningful impact on how independent journalism reaches audiences worldwide, we would love to hear from you!\n\nThis is a locally recruited full-time position on a one-year assignment initially, with the possibility of extending to an open-ended contract after one year. The opportunity is open preferably to applicants based in the Czech Republic with a legal right to work in the CR, who are expected to work in RFE/RL Prague's office. Per hiring management, the candidates from the countries where RFE/RL has its bureaus are welcome to apply.",
+  "notes": [],
+  "responses": [],
+  "status_history": [],
+  "jobposting": {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    "title": "(Senior) Technical Product Manager",
+    "description": "<p><strong>About the Role</strong></p>\n<p>We are looking for a (Senior) Technical Product Manager to join our Product team at Pangea Digital.</p>\n<p>In this role, you will shape the technical direction and roadmap of our business-critical digital platforms, including content management systems, distribution services, media streaming, and resilient content delivery solutions.</p>\n<p>You will work closely with product managers, engineers, architects, and DevOps teams to translate business needs into scalable, secure, and reliable technical solutions. Your expertise will help ensure our platforms continue to evolve, supporting the delivery of independent journalism to audiences around the world.</p>\n<p>This is an exciting opportunity for a technically skilled product professional who enjoys connecting business strategy with technology and driving meaningful improvements across complex digital platforms.</p>\n<p><strong>What You'll Do</strong></p>\n<ul>\n<li>Own and drive the technical product roadmap for key digital platforms, aligning technical priorities with business objectives.</li>\n<li>Collaborate with engineering and product teams to translate business requirements into feasible technical solutions.</li>\n<li>Act as the key link between product and engineering teams, supporting technical scoping, effort estimation, and risk assessment.</li>\n<li>Oversee the evolution of content management systems, APIs, distribution services, and multimedia platforms.</li>\n<li>Drive improvements in content distribution, including public and partner APIs, RSS feeds, and podcast delivery.</li>\n<li>Shape the roadmap for media processing and streaming technologies, including live and on-demand content delivery.</li>\n<li>Support the development of resilient content delivery solutions, including censorship circumvention technologies and alternative distribution methods.</li>\n<li>Evaluate new technologies, frameworks, hosting solutions, and third-party integrations to improve platform performance, scalability, and security.</li>\n<li>Collaborate with engineering teams to establish technical standards and balance new feature development with technical debt reduction.</li>\n<li>Support release planning, identify technical dependencies, and help mitigate delivery risks.</li>\n<li>Work closely with QA, DevOps, and Security teams to ensure platform reliability, testing quality, and compliance with security requirements.</li>\n<li>Monitor emerging technologies and industry trends to identify opportunities for innovation and continuous improvement.</li>\n</ul>\n<p><strong>What We're Looking For</strong></p>\n<p><strong>Required:</strong></p>\n<ul>\n<li>5–8 years of experience in technical product management, software architecture, platform engineering, or a related field.</li>\n<li>Proven experience with large-scale content management platforms, APIs, content syndication, and multimedia distribution systems.</li>\n<li>Strong understanding of software architecture, API design, and distributed systems.</li>\n<li>Ability to translate business requirements into scalable, secure, and maintainable technical solutions.</li>\n<li>Experience managing technical product roadmaps, prioritizing development initiatives, and balancing business needs with technical constraints.</li>\n<li>Proficiency in Agile methodologies, backlog management, and technical documentation.</li>\n<li>Experience working with cross-functional teams, including developers, architects, product managers, and infrastructure specialists.</li>\n<li>Strong analytical, problem-solving, and prioritization skills.</li>\n<li>Excellent stakeholder management, communication, and presentation skills.</li>\n<li>A collaborative mindset focused on knowledge sharing, continuous improvement, and empowering teams.</li>\n<li>Proficiency in English, both written and spoken.</li>\n</ul>\n<p><strong>Nice to Have:</strong></p>\n<ul>\n<li>Master's degree in Computer Science, Software Engineering, Information Technology, or a related field.</li>\n<li>Experience with content delivery networks (CDNs), including multi-CDN environments, and cloud platforms such as Azure.</li>\n<li>Familiarity with media streaming technologies, including HLS/DASH, transcoding, and live or on-demand delivery.</li>\n<li>Knowledge of censorship circumvention technologies and resilient content delivery strategies.</li>\n<li>Understanding of cybersecurity best practices and data protection requirements, including GDPR.</li>\n<li>Familiarity with AI-powered personalization, analytics integration, and performance optimization.</li>\n<li>Working knowledge of Czech or another language spoken in the RFE/RL broadcast region.</li>\n</ul>\n<p><strong>What We Offer</strong></p>\n<ul>\n<li>The opportunity to contribute to a mission-driven international media organization.</li>\n<li>Meaningful work that supports independent journalism and press freedom worldwide.</li>\n<li>Professional development and certification opportunities.</li>\n<li>An international and inclusive work environment.</li>\n<li>Flexible working arrangements and a supportive team culture.</li>\n<li>Competitive employee benefits package.</li>\n</ul>\n<p><strong>Interested?</strong></p>\n<p>If you are passionate about technology, enjoy shaping complex digital platforms, and want to make a meaningful impact on how independent journalism reaches audiences worldwide, we would love to hear from you!</p>\n<p>This is a locally recruited full-time position on a one-year assignment initially, with the possibility of extending to an open-ended contract after one year. The opportunity is open preferably to applicants based in the Czech Republic with a legal right to work in the CR, who are expected to work in RFE/RL Prague's office. Per hiring management, the candidates from the countries where RFE/RL has its bureaus are welcome to apply.</p>",
+    "identifier": {
+      "@type": "PropertyValue",
+      "name": "Radio Free Europe/Radio Liberty - Rádio Svobodná Evropa, Inc.",
+      "value": "27mhx3"
+    },
+    "datePosted": "2026-12-18T15:47:34.345026+01:00",
+    "validThrough": "2027-01-17T23:59:59.999+01:00T23:59",
+    "employmentType": [
+      "FULL_TIME",
+      "EMPLOYEE"
+    ],
+    "hiringOrganization": {
+      "@type": "Organization",
+      "name": "Radio Free Europe/Radio Liberty - Rádio Svobodná Evropa, Inc."
+    },
+    "jobLocation": {
+      "@type": "Place",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Vinohradská",
+        "addressLocality": "Praha",
+        "postalCode": "10000",
+        "addressCountry": "CZE"
+      }
+    },
+    "baseSalary": {
+      "@type": "MonetaryAmount",
+      "currency": "CZK",
+      "value": {
+        "@type": "QuantitativeValue",
+        "minValue": 80000,
+        "maxValue": 110000,
+        "unitText": "MONTH"
+      }
+    }
+  }
+}

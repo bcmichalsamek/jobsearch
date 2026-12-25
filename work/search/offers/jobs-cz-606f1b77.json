@@ -1,0 +1,57 @@
+{
+  "id": "jobs-cz-606f1b77",
+  "source": "jobs-cz",
+  "source_ref": "606f1b77-1c16-43ea-8678-e7a3cc092ef3",
+  "url": "https://beta.jobs.cz/firma/w9b9y0-4flow-management-gmbh-organizacni-slozka/nabidka/606f1b77-1c16-43ea-8678-e7a3cc092ef3/?rps=2233",
+  "title": "AI Application Engineer (m/f/d)",
+  "company": "4flow management GmbH organizační složka",
+  "location": "Plzeňský + 2 další lokality",
+  "employment_type": "Plný úvazek, Zaměstnanec",
+  "salary": null,
+  "posted": "2026-11-27",
+  "valid_through": "2026-12-27",
+  "listing_note": "Končí za 3 dny",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "queries": [
+    "it-cz"
+  ],
+  "status": "new",
+  "detail_fetched": true,
+  "downloaded_at": "2026-12-25T23:00:13+01:00",
+  "description": "We’re looking for a talented AI Application Engineer to join our growing team and contribute to the development of data-driven software solutions. You’ll work closely with Data Scientists, Data Engineers, and Software Engineers to turn ideas into robust, scalable applications. Your focus will be on backend development in Python, with some frontend work and operational responsibilities such as deployment, monitoring, and testing.\n\nWork Location:\n\nPilsen (with hybrid working model)\n\nWhat your new challenge will look like\n\n- Design, develop, and implement AI-driven applications and services that address complex business challenges and generate value for customers.\n\n- Collaborate with cross-functional teams, including product managers, data engineers, data scientists, and business stakeholders, to translate business requirements into AI-based solutions.\n\n- Develop, integrate, and deploy AI models, algorithms, and APIs into scalable AI agentic designs\n\n- Contribute to AI architecture design, including model selection, data pipelines, deployment strategies, and scalability considerations.\n\n- Design, develop, and deploy enterprise-grade AI agents and multi-agent systems leveraging platforms such as AWS Bedrock AgentCore and related cloud-native AI services.\n\n- Evaluate and implement agent orchestration, memory, tool integration, observability, and governance capabilities to ensure scalable, reliable, and secure AI solutions in production environments.\n\n- Actively evaluate emerging AI technologies, models, frameworks, and development practices, identifying opportunities to improve product quality, engineering efficiency, scalability, and business impact.\n\n- Drive continuous improvement initiatives across AI development processes, engineering standards, tooling, and technology stack, helping the team adopt industry best practices.\n\nWhy you belong at 4flow\n\n- Bachelor's or master’s degree in computer science, Software Engineering, Artificial Intelligence, or a related technical field.\n\n- 3+ years of hands-on experience in developing and deploying AI-driven applications in real-world environments.\n\n- Strong programming skills in Python with experience building production-grade, maintainable software.\n\n- Experience with RESTful APIs, AI model serving, and microservices-based architectures.\n\n- Hands-on experience with agentic AI platforms and frameworks, including AWS Bedrock AgentCore and LangGraph.\n\n- Experience integrating foundation models and AI agents with enterprise systems and cloud services, preferably within AWS environments.\n\n- Demonstrated track record of successfully delivering AI-powered products, applications, or platforms to production, with adoption by a significant user base and measurable business impact.\n\n- Strong understanding of the rapidly evolving AI ecosystem and a passion for staying current with advances in foundation models, agentic frameworks, AI engineering practices, and developer tooling.\n\nWhat we offer\n\nBe part of an award-winning and international company that offers a vibrant corporate culture and excellent individualized training opportunities for your personal development. Some of the benefits offered are:\n\n- Permanent contract as well as a competitive salary package\n\n- Modern workplace in the center of Pilsen, Czech Republic\n\n- Meal allowance\n\n- Leisure time contribution\n\n- Support for individual learning and personal development\n\n- Referral bonus program for recommending colleagues\n\n- 24/7 access to professional counseling for employees\n\n- Hybrid working model\n\nReady for 4flow? Then please apply online by submitting your English CV. We're looking forward to you.\n\nWe are committed to equal opportunities and welcome applications from all individuals, regardless of age, gender, origin, disability, sexual orientation, religion, or any other legally protected characteristic.",
+  "notes": [],
+  "responses": [],
+  "status_history": [],
+  "jobposting": {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    "title": "AI Application Engineer (m/f/d)",
+    "description": "<p>We’re looking for a talented AI Application Engineer to join our growing team and contribute to the development of data-driven software solutions. You’ll work closely with Data Scientists, Data Engineers, and Software Engineers to turn ideas into robust, scalable applications. Your focus will be on backend development in Python, with some frontend work and operational responsibilities such as deployment, monitoring, and testing.</p>\n<p><strong>Work Location: </strong></p>\n<p>Pilsen (with hybrid working model)</p>\n<p><strong>What your new challenge will look like</strong></p>\n<ul>\n<li>Design, develop, and implement AI-driven applications and services that address complex business challenges and generate value for customers.</li>\n<li>Collaborate with cross-functional teams, including product managers, data engineers, data scientists, and business stakeholders, to translate business requirements into AI-based solutions.</li>\n<li>Develop, integrate, and deploy AI models, algorithms, and APIs into scalable AI agentic designs</li>\n<li>Contribute to AI architecture design, including model selection, data pipelines, deployment strategies, and scalability considerations.</li>\n<li>Design, develop, and deploy enterprise-grade AI agents and multi-agent systems leveraging platforms such as AWS Bedrock AgentCore and related cloud-native AI services.</li>\n<li>Evaluate and implement agent orchestration, memory, tool integration, observability, and governance capabilities to ensure scalable, reliable, and secure AI solutions in production environments.</li>\n<li>Actively evaluate emerging AI technologies, models, frameworks, and development practices, identifying opportunities to improve product quality, engineering efficiency, scalability, and business impact.</li>\n<li>Drive continuous improvement initiatives across AI development processes, engineering standards, tooling, and technology stack, helping the team adopt industry best practices.</li>\n</ul>\n<p><br/><strong>Why you belong at 4flow</strong></p>\n<ul>\n<li>Bachelor's or master’s degree in computer science, Software Engineering, Artificial Intelligence, or a related technical field.</li>\n<li>3+ years of hands-on experience in developing and deploying AI-driven applications in real-world environments.</li>\n<li>Strong programming skills in Python with experience building production-grade, maintainable software.</li>\n<li>Experience with RESTful APIs, AI model serving, and microservices-based architectures.</li>\n<li>Hands-on experience with agentic AI platforms and frameworks, including AWS Bedrock AgentCore and LangGraph.</li>\n<li>Experience integrating foundation models and AI agents with enterprise systems and cloud services, preferably within AWS environments.</li>\n<li>Demonstrated track record of successfully delivering AI-powered products, applications, or platforms to production, with adoption by a significant user base and measurable business impact.</li>\n<li>Strong understanding of the rapidly evolving AI ecosystem and a passion for staying current with advances in foundation models, agentic frameworks, AI engineering practices, and developer tooling.</li>\n</ul>\n<p><strong>What we offer</strong></p>\n<p>Be part of an award-winning and international company that offers a vibrant corporate culture and excellent individualized training opportunities for your personal development. Some of the benefits offered are:</p>\n<ul>\n<li>Permanent contract as well as a competitive salary package</li>\n<li>Modern workplace in the center of Pilsen, Czech Republic</li>\n<li>Meal allowance</li>\n<li>Leisure time contribution</li>\n<li>Support for individual learning and personal development</li>\n<li>Referral bonus program for recommending colleagues</li>\n<li>24/7 access to professional counseling for employees</li>\n<li>Hybrid working model</li>\n</ul>\n<p><br/>Ready for 4flow? Then please apply online by submitting your English CV. We're looking forward to you.</p>\n<p><br/><em>We are committed to equal opportunities and welcome applications from all individuals, regardless of age, gender, origin, disability, sexual orientation, religion, or any other legally protected characteristic. </em></p>",
+    "identifier": {
+      "@type": "PropertyValue",
+      "name": "4flow management GmbH organizační složka",
+      "value": "w9b9y0"
+    },
+    "datePosted": "2026-11-27T15:26:56.399562+01:00",
+    "validThrough": "2026-12-27T23:59:59.999+01:00T23:59",
+    "employmentType": [
+      "FULL_TIME",
+      "EMPLOYEE"
+    ],
+    "hiringOrganization": {
+      "@type": "Organization",
+      "name": "4flow management GmbH organizační složka"
+    },
+    "jobLocation": {
+      "@type": "Place",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "",
+        "addressLocality": "",
+        "postalCode": "",
+        "addressCountry": "CZE"
+      }
+    }
+  }
+}

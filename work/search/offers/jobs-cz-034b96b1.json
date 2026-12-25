@@ -1,0 +1,67 @@
+{
+  "id": "jobs-cz-034b96b1",
+  "source": "jobs-cz",
+  "source_ref": "034b96b1-c722-4115-9440-4e41735fd301",
+  "url": "https://beta.jobs.cz/nabidka/034b96b1-c722-4115-9440-4e41735fd301/?rps=2233",
+  "title": "QA tester*ka",
+  "company": "Livendo s.r.o.",
+  "location": "Brno",
+  "employment_type": "Plný úvazek, FREELANCE",
+  "salary": "40000–55000 CZK / měsíc",
+  "posted": "2026-11-27",
+  "valid_through": "2026-12-27",
+  "listing_note": "Končí za 3 dny",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "queries": [
+    "it-cz"
+  ],
+  "status": "new",
+  "detail_fetched": true,
+  "downloaded_at": "2026-12-25T22:59:57+01:00",
+  "description": "V UlovDomov věříme, že data a technologie mohou změnit svět pronajímání nemovitostí. Spravujeme tisíce bytů a naším cílem je posunout nájemní trh do 21. století. Proto stavíme naše projekty na moderních technologiích a „na zelené louce“, což nám dává obrovský prostor pro inovace.\n\nAktuálně hledáme Junior QA Testera – člověka, pro kterého je kvalita prioritou a který se nebojí klást otázky „proč“ a „jak“. Tato role u nás vzniká, protože chceme mít jistotu, že každá nová funkce, kterou vypustíme do světa, usnadní lidem hledání domova a majitelům správu jejich investic. Budeš naším „strážcem standardů“, který odhalí i tu nejmenší chybu dřív, než ji uvidí uživatel.\n\nCo u nás budeš dělat?\n\nTvým revírem bude kvalita našich webových aplikací a klíčových interních systémů. Typicky tě čeká:\n\n- Provádění manuálních testů podle scénářů a test cases, které si budeš pod vedením seniornějších kolegů i sám připravovat.\n\n- Reporting problémů v nástrojích jako Jira, YouTrack nebo Notion – tvým úkolem je popsat chybu tak jasně, aby vývojář přesně věděl, kam sáhnout.\n\n- Analýza a review požadavků už ve fázi specifikace, abys pochopil produkt a včas upozornil na logické nesrovnalosti.\n\n- Retestování opravených bugů a ověřování, že nová oprava nerozbila nic jiného (regresní testování).\n\n- Úzká spolupráce s týmem vývojářů, produkťáků a testerů z našeho projektu Ideální Nájemce, kde budeš mít možnost mluvit do toho, jak věci zlepšit.\n\nUkazatelem tvého úspěchu bude stabilita releasů a schopnost zachytit kritické chyby dřív, než se dostanou do produkce. Zodpovídat se budeš Lukášovi (Team Lead QA), který tě celým procesem provede.\n\nJak si tě představujeme?\n\n- Hledáme parťáka, který má analytické myšlení a smysl pro detail v krvi.\n\n- Máš základní znalost principů testování (víš, co je bug report a test case) a orientuješ se v životním cyklu vývoje softwaru.\n\n- Dokážeš pracovat s prohlížečem a DevTools pro základní inspekci webu.\n\n- Jsi pečlivý, samostatný a deadliny pro tebe nejsou jen orientační strašák.\n\n- Máš chuť se učit – v QA se věci hýbou rychle a my tě rádi podpoříme v cestě k automatizaci (Playwright). Pokud už zkušenosti s automatizovaným testováním, je to výhoda.\n\n- Technická angličtina tě nevyděsí – čtení dokumentace nebo psaní bugů v angličtině je u nás standard.\n\nCo ti můžeme nabídnout my?\n\n- Smysluplnou práci s dopadem: Inovujeme realitní trh a tvůj přínos uvidí tisíce lidí.\n\n- Stabilitu a silné zázemí: Jsme zavedený projekt s investiční skupinou MITON v zádech a oceněním Deloitte Technology Fast 50.\n\n- Tým profesionálů: Budeš obklopen lidmi, které práce baví. Zakládáme si na neformální kultuře a upřímné komunikaci.\n\n- Prostor pro růst: Tvůj rozvoj je i naším zájmem. Získáš know-how z moderních technologií a prostor pro vlastní nápady.\n\nJak se o tebe postaráme?\n\n- Work-life balance: Volno v den tvých narozenin a flexibilní pracovní doba jsou u nás samozřejmostí.\n\n- Bydlení: Exkluzivní podmínky a slevy na nájemné v síti Ideálního nájemce.\n\n- Lifestyle: Dotovaná Multisport karta, ovoce, výběrová káva a sladký bar v našich nových kancelářích v ZET.office.\n\n- Vzdělávání: Budget na tvůj rozvoj (kurzy, semináře) a firemní kurzy angličtiny.\n\n- Technika: Dostaneš k dispozici veškerou elektroniku potřebnou pro tvou každodenní práci.\n\nNa závěr ti přiblížíme, jak bude vypadat výběrko:\n\n- Krátký telefonát: Ozve se ti Kuba z HR, abychom si vzájemně potvrdili očekávání.\n\n- Osobní setkání: Potkáš se s Lukášem Pelcem (QA Team Lead) a Kubou u nás v kanclu. Probereme úkol, tvoje zkušenosti a zjistíme, jestli si sedneme i lidsky.\n\n- Setkání s týmem: Je pro nás důležité, aby sis rozuměl*a se svými kolegy.",
+  "notes": [],
+  "responses": [],
+  "status_history": [],
+  "jobposting": {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    "title": "QA tester*ka",
+    "description": "<p>V UlovDomov věříme, že data a technologie mohou změnit svět pronajímání nemovitostí. Spravujeme tisíce bytů a naším cílem je posunout nájemní trh do 21. století. Proto stavíme naše projekty na moderních technologiích a „na zelené louce“, což nám dává obrovský prostor pro inovace.</p>\n<p>Aktuálně hledáme Junior QA Testera – člověka, pro kterého je kvalita prioritou a který se nebojí klást otázky „proč“ a „jak“. Tato role u nás vzniká, protože chceme mít jistotu, že každá nová funkce, kterou vypustíme do světa, usnadní lidem hledání domova a majitelům správu jejich investic. Budeš naším „strážcem standardů“, který odhalí i tu nejmenší chybu dřív, než ji uvidí uživatel.</p>\n<h2>Co u nás budeš dělat?</h2>\n<p>Tvým revírem bude kvalita našich webových aplikací a klíčových interních systémů. Typicky tě čeká:</p>\n<ul>\n<li><strong>Provádění manuálních testů</strong> podle scénářů a test cases, které si budeš pod vedením seniornějších kolegů i <strong>sám připravovat</strong>.</li>\n<li><strong>Reporting problémů</strong> v nástrojích jako Jira, YouTrack nebo Notion – tvým úkolem je popsat chybu tak jasně, aby vývojář přesně věděl, kam sáhnout.</li>\n<li><strong>Analýza a review požadavků</strong> už ve fázi specifikace, abys pochopil produkt a včas upozornil na logické nesrovnalosti.</li>\n<li><strong>Retestování opravených bugů</strong> a ověřování, že nová oprava nerozbila nic jiného (regresní testování).</li>\n<li>Úzká <strong>spolupráce s týmem vývojářů, produkťáků a testerů</strong> z našeho projektu Ideální Nájemce, kde budeš mít možnost mluvit do toho, jak věci zlepšit.</li>\n</ul>\n<p>Ukazatelem tvého úspěchu bude stabilita releasů a schopnost zachytit kritické chyby dřív, než se dostanou do produkce. Zodpovídat se budeš Lukášovi (Team Lead QA), který tě celým procesem provede.</p>\n<h2>Jak si tě představujeme?</h2>\n<ul>\n<li>Hledáme parťáka, který má <strong>analytické myšlení</strong> a smysl pro detail v krvi.</li>\n<li>Máš základní <strong>znalost principů testování</strong> (víš, co je bug report a test case) a orientuješ se v životním cyklu vývoje softwaru.</li>\n<li>Dokážeš pracovat s prohlížečem a <strong>DevTools</strong> pro základní inspekci webu.</li>\n<li>Jsi <strong>pečlivý, samostatný</strong> a deadliny pro tebe nejsou jen orientační strašák.</li>\n<li>Máš <strong>chuť se učit</strong> – v QA se věci hýbou rychle a my tě rádi podpoříme v cestě k automatizaci (Playwright). Pokud už zkušenosti s automatizovaným testováním, je to výhoda.</li>\n<li><strong>Technická angličtina</strong> tě nevyděsí – čtení dokumentace nebo psaní bugů v angličtině je u nás standard.</li>\n</ul>\n<h2>Co ti můžeme nabídnout my?</h2>\n<ul>\n<li><strong>Smysluplnou práci s dopadem:</strong> Inovujeme realitní trh a tvůj přínos uvidí tisíce lidí.</li>\n<li><strong>Stabilitu a silné zázemí:</strong> Jsme zavedený projekt s investiční skupinou MITON v zádech a oceněním Deloitte Technology Fast 50.</li>\n<li><strong>Tým profesionálů:</strong> Budeš obklopen lidmi, které práce baví. Zakládáme si na neformální kultuře a upřímné komunikaci.</li>\n<li><strong>Prostor pro růst:</strong> Tvůj rozvoj je i naším zájmem. Získáš know-how z moderních technologií a prostor pro vlastní nápady.</li>\n</ul>\n<h2>Jak se o tebe postaráme?</h2>\n<ul>\n<li><strong>Work-life balance:</strong> Volno v den tvých narozenin a flexibilní pracovní doba jsou u nás samozřejmostí.</li>\n<li><strong>Bydlení:</strong> Exkluzivní podmínky a slevy na nájemné v síti Ideálního nájemce.</li>\n<li><strong>Lifestyle:</strong> Dotovaná Multisport karta, ovoce, výběrová káva a sladký bar v našich nových kancelářích v ZET.office.</li>\n<li><strong>Vzdělávání:</strong> Budget na tvůj rozvoj (kurzy, semináře) a firemní kurzy angličtiny.</li>\n<li><strong>Technika:</strong> Dostaneš k dispozici veškerou elektroniku potřebnou pro tvou každodenní práci.</li>\n</ul>\n<h2>Na závěr ti přiblížíme, jak bude vypadat výběrko:</h2>\n<ol>\n<li><strong>Krátký telefonát:</strong> Ozve se ti Kuba z HR, abychom si vzájemně potvrdili očekávání.</li>\n<li><strong>Osobní setkání:</strong> Potkáš se s Lukášem Pelcem (QA Team Lead) a Kubou u nás v kanclu. Probereme úkol, tvoje zkušenosti a zjistíme, jestli si sedneme i lidsky.</li>\n<li><strong>Setkání s týmem:</strong> Je pro nás důležité, aby sis rozuměl*a se svými kolegy.</li>\n</ol>",
+    "identifier": {
+      "@type": "PropertyValue",
+      "name": "Livendo s.r.o.",
+      "value": "5webp6"
+    },
+    "datePosted": "2026-11-27T21:32:34.058957+01:00",
+    "validThrough": "2026-12-27T23:59:59.999+01:00T23:59",
+    "employmentType": [
+      "FULL_TIME",
+      "FREELANCE"
+    ],
+    "hiringOrganization": {
+      "@type": "Organization",
+      "name": "Livendo s.r.o."
+    },
+    "jobLocation": {
+      "@type": "Place",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Lazaretní",
+        "addressLocality": "Brno",
+        "postalCode": "61500",
+        "addressCountry": "CZE"
+      }
+    },
+    "baseSalary": {
+      "@type": "MonetaryAmount",
+      "currency": "CZK",
+      "value": {
+        "@type": "QuantitativeValue",
+        "minValue": 40000,
+        "maxValue": 55000,
+        "unitText": "MONTH"
+      }
+    }
+  }
+}

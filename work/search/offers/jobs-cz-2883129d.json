@@ -1,0 +1,68 @@
+{
+  "id": "jobs-cz-2883129d",
+  "source": "jobs-cz",
+  "source_ref": "2883129d-096a-4d8d-bffb-dd68aa8a3af4",
+  "url": "https://beta.jobs.cz/nabidka/2883129d-096a-4d8d-bffb-dd68aa8a3af4/?rps=2233",
+  "title": "Data Engineer",
+  "company": "Accenture",
+  "location": "Praha",
+  "employment_type": "Plný úvazek, Zkrácený úvazek, Zaměstnanec",
+  "salary": "40000–45000 CZK / měsíc",
+  "posted": "2026-12-23",
+  "valid_through": "2027-01-22",
+  "listing_note": "Příležitost dne",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "queries": [
+    "it-cz"
+  ],
+  "status": "new",
+  "detail_fetched": true,
+  "downloaded_at": "2026-12-25T23:00:06+01:00",
+  "description": "Job Description\n\nAbout the Role\n\nWe are looking for a Data Engineer who actually likes data. We could be writing that we want “someone who is passionate about building robust data solutions and enabling advanced analytics in the pharmaceutical domain”. But we simply want You to care about data, learn and understand the data core logic. You should have a good amount of critical thinking and common sense on top of actual experience developing in Python/SQL - ideally on AWS + Databricks, see below.\n\nThis very role has a great purpose – it's a critical data role for designing and maintaining data pipelines to ensure cutting-edge drug development processes. You’ll join an AI&Data team that is super passionate about AI and GenAI. We have AI experts, we run trainings, and we also teach others—so you’ll be part of a learning-driven, no-BS & innovative environment.\n\nWhat You’ll Do\n\n- Design, develop, and maintain ETL/ELT pipelines to extract, transform, and load data from diverse sources into data lakes and warehouses.\n\n- We do hope you’ll bring some Generative AI skills to the table. If not, you’ll get upskilled real fast – the data industry is changing faster than ever with Generative AI.\n\n- Implement data transformation rules and develop data models to support analytics and machine learning workflows.\n\n- Collaborate with Product Analysts, Data Scientists, and ML Engineers to make data accessible and meaningful.\n\n- Ensure data quality, maintain data catalogs, and leverage orchestration, logging, and monitoring tools.\n\n- Apply test-driven development principles to build reliable data solutions.\n\n- Contribute to information architecture and follow best practices for version control using Git.\n\nJob Qualifications\n\nWhat We’re Looking For\n\n- Strong expertise in Databricks and AWS services (e.g. S3, IAM, Redshift, Glue, Lambda, Step Functions, CloudWatch).\n\n- Hands-on experience with ETL/ELT processes and orchestration tools.\n\n- Proficiency in Python and SQL.\n\n- Experience with GitHub and CI/CD pipelines using GitHub Actions.\n\n- Also we do hope you are using GenAI powered or agentic stack already – GitHub Copilot is a minimum – if not, you’ll get upskilled asap\n\n- Excellent communication skills and ability to document processes effectively.\n\n- Bachelor´s degree in related field.\n\nNice to have\n\n- Knowledge of pharma or specifically pharma DSCS domain and pharmaceutical processes such as predicting drug substance stability and assay monitoring – If you know this stuff, that’s awesome—but totally not a dealbreaker!\n\n- Fluency in Czech or Slovak language\n\nWhy Join Us?\n\n- Be part of a cutting-edge Technology DATA and AI team driving innovation (not only) in pharma and healthcare.\n\n- Work on real-world data, AI and GenAI applications that make a tangible impact on drug development and patient care.\n\n- Collaborate with top AI adn data experts and learn from the best—our team runs internal and external trainings and knowledge-sharing sessions regularly.\n\n- Enjoy a culture of continuous learning: we invest in your growth through certifications, workshops, and hands-on projects.\n\n- Contribute to global initiatives while working in a dynamic, collaborative environment in the Czech Republic.\n\n- Access to modern tech stack (Databricks, AWS, Spark, Python, CI/CD pipelines) and opportunities to experiment with new tools and frameworks.\n\n- Be part of a team that values innovation, creativity, and knowledge sharing—we don’t just build solutions, we shape the future of Data and AI in Pharma.",
+  "notes": [],
+  "responses": [],
+  "status_history": [],
+  "jobposting": {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    "title": "Data Engineer",
+    "description": "<h2>Job Description</h2>\n<p><br/><strong>About the Role </strong></p>\n<p>We are looking for a Data Engineer who actually likes data. We could be writing that we want “someone who is passionate about building robust data solutions and enabling advanced analytics in the pharmaceutical domain”. But we simply want You to care about data, learn and understand the data core logic. You should have a good amount of critical thinking and common sense on top of actual experience developing in Python/SQL - ideally on AWS + Databricks, see below.</p>\n<p>This very role has a great purpose – it's a critical data role for designing and maintaining data pipelines to ensure cutting-edge drug development processes. You’ll join an AI&amp;Data team that is super passionate about AI and GenAI. We have AI experts, we run trainings, and we also teach others—so you’ll be part of a learning-driven, no-BS &amp; innovative environment.</p>\n<p><strong>What You’ll Do </strong></p>\n<ul>\n<li>Design, develop, and maintain ETL/ELT pipelines to extract, transform, and load data from diverse sources into data lakes and warehouses.</li>\n<li>We do hope you’ll bring some Generative AI skills to the table. If not, you’ll get upskilled real fast – the data industry is changing faster than ever with Generative AI.</li>\n<li>Implement data transformation rules and develop data models to support analytics and machine learning workflows.</li>\n<li>Collaborate with Product Analysts, Data Scientists, and ML Engineers to make data accessible and meaningful.</li>\n<li>Ensure data quality, maintain data catalogs, and leverage orchestration, logging, and monitoring tools.</li>\n<li>Apply test-driven development principles to build reliable data solutions.</li>\n<li>Contribute to information architecture and follow best practices for version control using Git.</li>\n</ul>\n<h2>Job Qualifications</h2>\n<p><br/><strong>What We’re Looking For </strong></p>\n<ul>\n<li>Strong expertise in Databricks and AWS services (e.g. S3, IAM, Redshift, Glue, Lambda, Step Functions, CloudWatch).</li>\n<li>Hands-on experience with ETL/ELT processes and orchestration tools.</li>\n<li>Proficiency in Python and SQL.</li>\n<li>Experience with GitHub and CI/CD pipelines using GitHub Actions.</li>\n<li>Also we do hope you are using GenAI powered or agentic stack already – GitHub Copilot is a minimum – if not, you’ll get upskilled asap</li>\n<li>Excellent communication skills and ability to document processes effectively.</li>\n<li>Bachelor´s degree in related field.</li>\n</ul>\n<p><strong>Nice to have</strong></p>\n<ul>\n<li>Knowledge of pharma or specifically pharma DSCS domain and pharmaceutical processes such as predicting drug substance stability and assay monitoring – If you know this stuff, that’s awesome—but totally not a dealbreaker!</li>\n<li>Fluency in Czech or Slovak language</li>\n</ul>\n<p><strong>Why Join Us?</strong></p>\n<ul>\n<li>Be part of a cutting-edge Technology DATA and AI team driving innovation (not only) in pharma and healthcare.</li>\n<li>Work on real-world data, AI and GenAI applications that make a tangible impact on drug development and patient care.</li>\n<li>Collaborate with top AI adn data experts and learn from the best—our team runs internal and external trainings and knowledge-sharing sessions regularly.</li>\n<li>Enjoy a culture of continuous learning: we invest in your growth through certifications, workshops, and hands-on projects.</li>\n<li>Contribute to global initiatives while working in a dynamic, collaborative environment in the Czech Republic.</li>\n<li>Access to modern tech stack (Databricks, AWS, Spark, Python, CI/CD pipelines) and opportunities to experiment with new tools and frameworks.</li>\n<li>Be part of a team that values innovation, creativity, and knowledge sharing—we don’t just build solutions, we shape the future of Data and AI in Pharma.</li>\n</ul>",
+    "identifier": {
+      "@type": "PropertyValue",
+      "name": "Accenture",
+      "value": "n73bmb"
+    },
+    "datePosted": "2026-12-23T15:32:32.754867+01:00",
+    "validThrough": "2027-01-22T23:59:59.999+01:00T23:59",
+    "employmentType": [
+      "FULL_TIME",
+      "PART_TIME",
+      "EMPLOYEE"
+    ],
+    "hiringOrganization": {
+      "@type": "Organization",
+      "name": "Accenture"
+    },
+    "jobLocation": {
+      "@type": "Place",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Plynární",
+        "addressLocality": "Praha",
+        "postalCode": "17000",
+        "addressCountry": "CZE"
+      }
+    },
+    "baseSalary": {
+      "@type": "MonetaryAmount",
+      "currency": "CZK",
+      "value": {
+        "@type": "QuantitativeValue",
+        "minValue": 40000,
+        "maxValue": 45000,
+        "unitText": "MONTH"
+      }
+    }
+  }
+}

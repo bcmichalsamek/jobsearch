@@ -1,0 +1,67 @@
+{
+  "id": "jobs-cz-6f3dcc8b",
+  "source": "jobs-cz",
+  "source_ref": "6f3dcc8b-0e08-4cb5-9a4c-003635f95131",
+  "url": "https://beta.jobs.cz/nabidka/6f3dcc8b-0e08-4cb5-9a4c-003635f95131/?rps=2233",
+  "title": "SAP konzultant – SAP HR/HCM",
+  "company": "České Radiokomunikace a.s.",
+  "location": "Praha",
+  "employment_type": "Plný úvazek, Zaměstnanec",
+  "salary": "80000–115000 CZK / měsíc",
+  "posted": "2026-12-25",
+  "valid_through": "2027-01-23",
+  "listing_note": "Dnešní nabídka",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "queries": [
+    "it-cz"
+  ],
+  "status": "new",
+  "detail_fetched": true,
+  "downloaded_at": "2026-12-25T23:00:16+01:00",
+  "description": "Chcete dělat SAP tam, kde nejste jen dodavatelem změn, ale skutečně ovlivňujete, jak bude řešení fungovat?\n\nV CRA budujeme vlastní interní SAP kompetenci a hledáme zkušeného SAP konzultanta se zaměřením na HR/HCM, který s námi bude dál rozvíjet prostředí SAP S/4HANA. Čeká Vás kombinace konzultantské a technické práce: od pochopení potřeb HR přes návrh a customizing až po realizaci změn, testování a řešení integrací. Know-how chceme mít uvnitř firmy a právě Vy můžete být jedním z lidí, kteří budou určovat, kam se naše SAP HR řešení bude dál posouvat. V CRA už nad S/4HANA rozvíjíme konkrétní HR procesy a Fiori aplikace, například řešení pro bonusy, revize mezd nebo plánování směn.\n\nJaká práce Vás čeká:\n\n- Budete mít na starosti správu, podporu a další rozvoj SAP HR/HCM v prostředí SAP S/4HANA.\n\n- Společně s HR budete hledat nejlepší způsob, jak jejich potřeby a procesy převést do funkčního SAP řešení.\n\n- Budete analyzovat požadavky na rozvoj, navrhovat řešení, odhadovat pracnost a následně změny realizovat nebo koordinovat jejich implementaci.\n\n- Čeká Vás customizing SAP HR/HCM a konfigurace HR procesů ve svěřených oblastech.\n\n- Využijete také znalost ABAPu při analýze stávajících řešení a menších úpravách, reportech nebo rozšířeních.\n\n- Budete řešit incidenty a hledat jejich skutečné příčiny, nejen předávat tickety dál.\n\n- Připravíte a provedete testovací scénáře a podpoříte uživatele při akceptačním testování.\n\n- Budete konzultantem pro HR a klíčové uživatele při návrhu a optimalizaci procesů.\n\n- Zapojíte se do řešení návazností SAP HR na ostatní SAP moduly a další systémy.\n\n- Budete spolupracovat s externími dodavateli, zadávat jim požadavky, kontrolovat dodaná řešení a hlavně přebírat know-how zpět do interního týmu.\n\n- Součástí role je také tvorba a údržba funkční, technické a uživatelské dokumentace.\n\n- A uvítáme, když nebudete čekat pouze na zadání, ale budete sami hledat možnosti standardizace, automatizace a dalšího rozvoje SAP HR.\n\nCo od Vás potřebujeme:\n\n- Praktickou zkušenost se SAP HR/HCM, ideálně v roli konzultanta nebo aplikačního specialisty.\n\n- Dobrou znalost customizingu SAP HR/HCM a schopnost samostatně navrhovat řešení.\n\n- Orientaci v HR procesech a schopnost převést potřebu uživatele do funkčního návrhu v SAP.\n\n- Zkušenost s prostředím SAP S/4HANA; znalost SAP HCM for SAP S/4HANA (H4S4) pro Vás bude významnou výhodou.\n\n- Znalost ABAPu na úrovni, která Vám umožní analyzovat existující řešení a zvládnout menší úpravy, reporty či rozšíření. Pokud zvládáte i pokročilejší ABAP vývoj, tím lépe.\n\n- Schopnost analyzovat incident, dohledat příčinu problému a navrhnout způsob řešení.\n\n- Zkušenost s testováním změn a ideálně také s integracemi SAP na další systémy.\n\n- Schopnost komunikovat jak s HR a dalšími uživateli, tak s technickými týmy a externími SAP dodavateli.\n\n- Samostatnost a chuť věci nejen udržovat, ale zjednodušovat a posouvat dál.\n\nCo jsme v CRA připravili pro Vás:\n\n- Interní SAP tým a vlastní know-how – nebudete fungovat jako externí konzultant přeskakující mezi zákazníky. Budete mít možnost řešení dlouhodobě rozvíjet a vidět výsledky své práce.\n\n- SAP S/4HANA a reálné rozvojové projekty – nejde pouze o maintenance. V HR oblasti už CRA řeší například nové Fiori aplikace pro bonusy, revize mezd nebo plánování směn.\n\n- Prostor ovlivnit řešení od začátku do konce – od diskuse s interním zákazníkem přes návrh a realizaci až po nasazení a další optimalizaci.\n\n- Možnost stavět interní SAP kompetenci – součástí naší cesty je přebírání know-how od externích partnerů dovnitř firmy.\n\n- Zázemí stabilní firmy, která provozuje a rozvíjí významnou technologickou infrastrukturu a současně vlastní IT a cloudové prostředí.\n\n- Menší tým zkušených specialistů, kteří si navzájem pomáhají.\n\n- Minimum byrokracie a rychlé rozhodování.\n\n- Flexibilní pracovní dobu a kombinaci práce z domova a z kanceláře.\n\n- Parkování v areálu společnosti, firemní rekreační objekty.\n\n- 5 týdnů dovolené a 5 MyDays, kafeterii, stravenkový paušál, služby uLékaře a hedepy.",
+  "notes": [],
+  "responses": [],
+  "status_history": [],
+  "jobposting": {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    "title": "SAP konzultant – SAP HR/HCM",
+    "description": "<p><strong>Chcete dělat SAP tam, kde nejste jen dodavatelem změn, ale skutečně ovlivňujete, jak bude řešení fungovat?</strong></p>\n<p>V CRA budujeme vlastní interní SAP kompetenci a hledáme zkušeného SAP konzultanta se zaměřením na HR/HCM, který s námi bude dál rozvíjet prostředí SAP S/4HANA. Čeká Vás kombinace konzultantské a technické práce: od pochopení potřeb HR přes návrh a customizing až po realizaci změn, testování a řešení integrací. Know-how chceme mít uvnitř firmy a právě Vy můžete být jedním z lidí, kteří budou určovat, kam se naše SAP HR řešení bude dál posouvat. V CRA už nad S/4HANA rozvíjíme konkrétní HR procesy a Fiori aplikace, například řešení pro bonusy, revize mezd nebo plánování směn.</p>\n<h2>Jaká práce Vás čeká:</h2>\n<ul>\n<li>Budete mít na starosti <strong>správu, podporu a další rozvoj SAP HR/HCM</strong> v prostředí <strong>SAP S/4HANA</strong>.</li>\n<li>Společně s HR budete hledat nejlepší způsob, jak jejich potřeby a procesy převést do funkčního SAP řešení.</li>\n<li>Budete analyzovat požadavky na rozvoj, navrhovat řešení, odhadovat pracnost a následně změny realizovat nebo koordinovat jejich implementaci.</li>\n<li>Čeká Vás<strong> customizing SAP HR/HCM</strong> a konfigurace HR procesů ve svěřených oblastech.</li>\n<li>Využijete také znalost <strong>ABAPu</strong> při analýze stávajících řešení a menších úpravách, reportech nebo rozšířeních.</li>\n<li>Budete řešit incidenty a hledat jejich skutečné příčiny, nejen předávat tickety dál.</li>\n<li>Připravíte a provedete testovací scénáře a podpoříte uživatele při akceptačním testování.</li>\n<li>Budete konzultantem pro HR a klíčové uživatele při návrhu a optimalizaci procesů.</li>\n<li>Zapojíte se do řešení návazností SAP HR na ostatní SAP moduly a další systémy.</li>\n<li>Budete spolupracovat s externími dodavateli, zadávat jim požadavky, kontrolovat dodaná řešení a hlavně <strong>přebírat know-how zpět do interního týmu</strong>.</li>\n<li>Součástí role je také tvorba a údržba funkční, technické a uživatelské dokumentace.</li>\n<li>A uvítáme, když nebudete čekat pouze na zadání, ale budete sami hledat možnosti <strong>standardizace, automatizace a dalšího rozvoje SAP HR</strong>.</li>\n</ul>\n<h2>Co od Vás potřebujeme:</h2>\n<ul>\n<li>Praktickou zkušenost se <strong>SAP HR/HCM</strong>, ideálně v roli konzultanta nebo aplikačního specialisty.</li>\n<li>Dobrou znalost <strong>customizingu SAP HR/HCM</strong> a schopnost samostatně navrhovat řešení.</li>\n<li>Orientaci v <strong>HR procesec</strong>h a schopnost převést potřebu uživatele do funkčního návrhu v SAP.</li>\n<li><strong>Zkušenost s prostředím SAP S/4HANA</strong>; znalost SAP HCM for SAP S/4HANA (H4S4) pro Vás bude významnou výhodou.</li>\n<li>Znalost <strong>ABAPu</strong> na úrovni, která Vám umožní analyzovat existující řešení a zvládnout menší úpravy, reporty či rozšíření. Pokud zvládáte i pokročilejší ABAP vývoj, tím lépe.</li>\n<li>Schopnost analyzovat incident, dohledat příčinu problému a navrhnout způsob řešení.</li>\n<li>Zkušenost s testováním změn a ideálně také s integracemi SAP na další systémy.</li>\n<li>Schopnost komunikovat jak s HR a dalšími uživateli, tak s technickými týmy a externími SAP dodavateli.</li>\n<li>Samostatnost a chuť věci nejen udržovat, ale <strong>zjednodušovat a posouvat dál</strong>.</li>\n</ul>\n<h2>Co jsme v CRA připravili pro Vás:</h2>\n<ul>\n<li>Interní SAP tým a vlastní know-how – nebudete fungovat jako externí konzultant přeskakující mezi zákazníky. Budete mít možnost řešení dlouhodobě rozvíjet a vidět výsledky své práce.</li>\n<li>SAP S/4HANA a reálné rozvojové projekty – nejde pouze o maintenance. V HR oblasti už CRA řeší například nové Fiori aplikace pro bonusy, revize mezd nebo plánování směn.</li>\n<li>Prostor ovlivnit řešení od začátku do konce – od diskuse s interním zákazníkem přes návrh a realizaci až po nasazení a další optimalizaci.</li>\n<li>Možnost stavět interní SAP kompetenci – součástí naší cesty je přebírání know-how od externích partnerů dovnitř firmy.</li>\n<li>Zázemí stabilní firmy, která provozuje a rozvíjí významnou technologickou infrastrukturu a současně vlastní IT a cloudové prostředí.</li>\n<li>Menší tým zkušených specialistů, kteří si navzájem pomáhají.</li>\n<li>Minimum byrokracie a rychlé rozhodování.</li>\n<li>Flexibilní pracovní dobu a kombinaci práce z domova a z kanceláře.</li>\n<li>Parkování v areálu společnosti, firemní rekreační objekty.</li>\n<li>5 týdnů dovolené a 5 MyDays, kafeterii, stravenkový paušál, služby uLékaře a hedepy.</li>\n</ul>",
+    "identifier": {
+      "@type": "PropertyValue",
+      "name": "České Radiokomunikace a.s.",
+      "value": "9mc69m"
+    },
+    "datePosted": "2026-12-25T00:00:00+01:00",
+    "validThrough": "2027-01-23T23:59:59.999+01:00T23:59",
+    "employmentType": [
+      "FULL_TIME",
+      "EMPLOYEE"
+    ],
+    "hiringOrganization": {
+      "@type": "Organization",
+      "name": "České Radiokomunikace a.s."
+    },
+    "jobLocation": {
+      "@type": "Place",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Skokanská",
+        "addressLocality": "Praha",
+        "postalCode": "16900",
+        "addressCountry": "CZE"
+      }
+    },
+    "baseSalary": {
+      "@type": "MonetaryAmount",
+      "currency": "CZK",
+      "value": {
+        "@type": "QuantitativeValue",
+        "minValue": 80000,
+        "maxValue": 115000,
+        "unitText": "MONTH"
+      }
+    }
+  }
+}

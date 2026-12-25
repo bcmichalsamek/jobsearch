@@ -1,0 +1,24 @@
+{
+  "id": "jobs-cz-0004aaaa",
+  "source": "jobs-cz",
+  "source_ref": "jobs-cz-",
+  "url": "https://beta.jobs.cz/nabidka/jobs-cz-0004aaaa/",
+  "title": "Data Engineer",
+  "company": "CodeHouse a.s.",
+  "location": "Olomouc",
+  "employment_type": "Plný úvazek",
+  "salary": "50,000–78,000 CZK / měsíc",
+  "posted": 1798581385.743103,
+  "valid_through": null,
+  "detail_fetched": true,
+  "first_seen": 1797890185.743103,
+  "last_seen": 1798235785.743103,
+  "queries": [
+    "it-cz"
+  ],
+  "status": "rejected",
+  "detail_error": null,
+  "notes": [],
+  "responses": [],
+  "status_history": []
+}

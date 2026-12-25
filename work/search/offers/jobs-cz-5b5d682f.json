@@ -1,0 +1,68 @@
+{
+  "id": "jobs-cz-5b5d682f",
+  "source": "jobs-cz",
+  "source_ref": "5b5d682f-24e2-49c9-836d-0a682c648f69",
+  "url": "https://beta.jobs.cz/nabidka/5b5d682f-24e2-49c9-836d-0a682c648f69/?rps=2233",
+  "title": "Tester / Testerka softwaru",
+  "company": "KadeL Data servis, spol. s r. o.",
+  "location": "České Budějovice",
+  "employment_type": "Plný úvazek, Zkrácený úvazek",
+  "salary": "40000–60000 CZK / měsíc",
+  "posted": "2026-11-27",
+  "valid_through": "2027-01-11",
+  "listing_note": "Dnešní nabídka",
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-25",
+  "queries": [
+    "it-cz"
+  ],
+  "status": "new",
+  "detail_fetched": true,
+  "downloaded_at": "2026-12-25T23:00:12+01:00",
+  "description": "Testujte naše softwarové řešení pro řízení komunikace se zákazníky, které využívají banky, pojišťovny, energetické a telekomunikační společnosti i firmy z dalších významných odvětví. Nabízíme zázemí firmy s dlouholetými zkušenostmi a spolupráci se zkušeným týmem.\n\nKoho hledáme a co bude náplní práce?\n\nHledáme kolegyni či kolegu se zájmem o kvalitu softwaru, programování a moderní technologie.\n\nSoftwarový tester u nás propojuje testování s vývojem. Budete analyzovat požadavky, navrhovat a vytvářet testovací scénáře, automatizovat testy a podílet se na revizích kódu. Při odhalování příčin chyb budete úzce spolupracovat s vývojáři.\n\nDostanete prostor pro vlastní iniciativu, návrh nových postupů i vývoj testovacích nástrojů. Součástí práce bude také využívání AI nástrojů, například při přípravě testovacích scénářů a dat, programování nebo analýze chyb.\n\nS jakými technologiemi budete pracovat?\n\nJava - Quarkus - WildFly - Docker - Jenkins - Ranorex - AWS - Cursor AI\n\nPředpoklady:\n\nZnalost programování v Javě nebo jiném objektově orientovaném jazyce\nZnalost relačních databází\nPráce s Gitem\nZákladní orientace v Linuxu a Windows\nSchopnost písemné komunikace v angličtině\nAnalytické myšlení, pečlivost a ochota učit se nové věci\nZájem o práci s AI nástroji a schopnost kriticky posoudit jejich výstupy\n\nVýhodou jsou:\n\nZkušenosti s automatizovaným testováním, například v Ranorexu\nZkušenosti s Dockerem a Jenkinsem\nZnalost Quarkusu\nZkušenosti s cloudovými technologiemi, zejména AWS nebo OpenStackem\nPraktické zkušenosti s využitím AI při vývoji nebo testování softwaru\n\nCo vám nabízíme?\n\nZázemí stabilní mezinárodní firmy s mnohaletou tradicí\nSpolupráci se zkušenými kolegyněmi a kolegy a přístup k moderním technologiím\nProstor pro vlastní nápady, odborný rozvoj a profesní růst\nNadstandardní platové ohodnocení a firemní benefity",
+  "notes": [],
+  "responses": [],
+  "status_history": [],
+  "jobposting": {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    "title": "Tester / Testerka softwaru",
+    "description": "<p>Testujte naše softwarové řešení pro řízení komunikace se zákazníky, které využívají banky, pojišťovny, energetické a telekomunikační společnosti i firmy z dalších významných odvětví. Nabízíme zázemí firmy s dlouholetými zkušenostmi a spolupráci se zkušeným týmem.</p>\n<p><strong>Koho hledáme a co bude náplní práce?</strong></p>\n<p>Hledáme kolegyni či kolegu se zájmem o kvalitu softwaru, programování a moderní technologie.</p>\n<p>Softwarový tester u nás propojuje testování s vývojem. Budete analyzovat požadavky, navrhovat a vytvářet testovací scénáře, automatizovat testy a podílet se na revizích kódu. Při odhalování příčin chyb budete úzce spolupracovat s vývojáři.</p>\n<p>Dostanete prostor pro vlastní iniciativu, návrh nových postupů i vývoj testovacích nástrojů. Součástí práce bude také využívání AI nástrojů, například při přípravě testovacích scénářů a dat, programování nebo analýze chyb.</p>\n<p><strong>S jakými technologiemi budete pracovat?</strong></p>\n<p><strong>Java - Quarkus - WildFly - Docker - Jenkins - Ranorex - AWS - Cursor AI</strong></p>\n<p><strong>Předpoklady:</strong></p>\n<p>Znalost programování v Javě nebo jiném objektově orientovaném jazyce<br/>Znalost relačních databází<br/>Práce s Gitem<br/>Základní orientace v Linuxu a Windows<br/>Schopnost písemné komunikace v angličtině<br/>Analytické myšlení, pečlivost a ochota učit se nové věci<br/>Zájem o práci s AI nástroji a schopnost kriticky posoudit jejich výstupy</p>\n<p><strong>Výhodou jsou:</strong></p>\n<p>Zkušenosti s automatizovaným testováním, například v Ranorexu<br/>Zkušenosti s Dockerem a Jenkinsem<br/>Znalost Quarkusu<br/>Zkušenosti s cloudovými technologiemi, zejména AWS nebo OpenStackem<br/>Praktické zkušenosti s využitím AI při vývoji nebo testování softwaru</p>\n<p><strong>Co vám nabízíme?</strong></p>\n<p>Zázemí stabilní mezinárodní firmy s mnohaletou tradicí<br/>Spolupráci se zkušenými kolegyněmi a kolegy a přístup k moderním technologiím<br/>Prostor pro vlastní nápady, odborný rozvoj a profesní růst<br/>Nadstandardní platové ohodnocení a firemní benefity</p>",
+    "identifier": {
+      "@type": "PropertyValue",
+      "name": "KadeL Data servis, spol. s r. o.",
+      "value": "5tx4z9"
+    },
+    "datePosted": "2026-11-27T16:59:47.828875+01:00",
+    "validThrough": "2027-01-11T23:59:59.999+01:00T23:59",
+    "employmentType": [
+      "FULL_TIME",
+      "PART_TIME"
+    ],
+    "hiringOrganization": {
+      "@type": "Organization",
+      "name": "KadeL Data servis, spol. s r. o.",
+      "logo": "https://my.teamio.com/recruit/logo?id=799245b9-148e-4753-8743-5a23fe67d450&v=1677506208492"
+    },
+    "jobLocation": {
+      "@type": "Place",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "",
+        "addressLocality": "České Budějovice",
+        "postalCode": "",
+        "addressCountry": "CZE"
+      }
+    },
+    "baseSalary": {
+      "@type": "MonetaryAmount",
+      "currency": "CZK",
+      "value": {
+        "@type": "QuantitativeValue",
+        "minValue": 40000,
+        "maxValue": 60000,
+        "unitText": "MONTH"
+      }
+    }
+  }
+}

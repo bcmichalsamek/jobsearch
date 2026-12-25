@@ -1,0 +1,24 @@
+{
+  "id": "jobs-cz-0003aaaa",
+  "source": "jobs-cz",
+  "source_ref": "jobs-cz-",
+  "url": "https://beta.jobs.cz/nabidka/jobs-cz-0003aaaa/",
+  "title": "IT Specialist",
+  "company": "DataFlow s.r.o.",
+  "location": "Plzeň",
+  "employment_type": "Plný úvazek",
+  "salary": "45,000–71,000 CZK / měsíc",
+  "posted": 1798494985.743103,
+  "valid_through": null,
+  "detail_fetched": true,
+  "first_seen": 1797976585.743103,
+  "last_seen": 1798235785.743103,
+  "queries": [
+    "it-cz"
+  ],
+  "status": "applied",
+  "detail_error": null,
+  "notes": [],
+  "responses": [],
+  "status_history": []
+}
