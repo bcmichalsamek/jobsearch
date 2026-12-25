@@ -1,0 +1,11 @@
+.DS_Store
+*.swp
+*~
+.env
+.env.*
+node_modules/
+__pycache__/
+
+# Downloaded job offers are local data, not source files
+work/search/offers/*.json
+work/search/offers/*.tmp

@@ -1,0 +1,555 @@
+#!/usr/bin/env bash
+# Jednoduché TUI (whiptail) nad work/search/js — hledání, stahování,
+# procházení nabídek, detail, poznámky, odpovědi, stavy, zdroje, dotazy.
+# Spouštět z terminálu (potřebuje whiptail + tty):
+#   ./work/search/tui
+
+set -u
+
+SOURCE="${BASH_SOURCE[0]}"
+while [[ -L "$SOURCE" ]]; do
+  DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+  SOURCE="$(readlink "$SOURCE")"
+  [[ "$SOURCE" != /* ]] && SOURCE="$DIR/$SOURCE"
+done
+DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+JS="$DIR/js"
+BACKTITLE="Hledání práce — work/search"
+TMPDIR="$(mktemp -d "${TMPDIR:-/tmp}/jobsearch-tui.XXXXXX")"
+MENU_DEFAULT=""
+
+cleanup() {
+  rm -rf "$TMPDIR"
+}
+trap cleanup EXIT
+
+if ! command -v whiptail >/dev/null 2>&1; then
+  echo "Chybí whiptail (balíček whiptail)." >&2
+  exit 1
+fi
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "Chybí python3." >&2
+  exit 1
+fi
+
+# ---------------------------------------------------------------- helpers
+
+update_size() {
+  local sz="" l c
+  if [[ -r /dev/tty ]]; then
+    sz=$(stty size 2>/dev/null < /dev/tty) || sz=""
+  fi
+  if [[ "$sz" =~ ^([0-9]+)[[:space:]]+([0-9]+)$ ]]; then
+    l="${BASH_REMATCH[1]}"
+    c="${BASH_REMATCH[2]}"
+  else
+    l="${LINES:-24}"
+    c="${COLUMNS:-80}"
+  fi
+  (( c < 60 )) && c=60
+  (( c > 140 )) && c=140
+  (( l < 14 )) && l=14
+  (( l > 45 )) && l=45
+  H=$((l - 2))
+  W=$((c - 2))
+  LH=$((H - 8))
+  (( LH < 3 )) && LH=3
+  (( LH > 20 )) && LH=20
+}
+
+# Spustí whiptail a jeho výsledek vrátí na stdout (standardní trik s fd 3).
+pick() {
+  whiptail "$@" 3>&1 1>&2 2>&3
+}
+
+choose_menu() {
+  local title="$1" prompt="$2" want="$3"
+  shift 3
+  update_size
+  local listh="$want"
+  (( listh < 1 )) && listh=1
+  (( listh > LH )) && listh="$LH"
+  local h=$((listh + 8))
+  (( h > H )) && h="$H"
+  local -a def=()
+  if [[ -n "${MENU_DEFAULT:-}" ]]; then
+    def=(--default-item "$MENU_DEFAULT")
+  fi
+  pick --backtitle "$BACKTITLE" --title "$title" \
+    --ok-button "OK" --cancel-button "Zpět" \
+    "${def[@]}" --menu "$prompt" "$h" "$W" "$listh" "$@"
+}
+
+msg_box() {
+  local title="$1" text="$2"
+  update_size
+  local w="$W"
+  (( w > 78 )) && w=78
+  whiptail --backtitle "$BACKTITLE" --title "$title" --ok-button "OK" \
+    --msgbox "$text" 10 "$w"
+}
+
+confirm() {
+  local text="$1" title="$2"
+  update_size
+  local w="$W"
+  (( w > 78 )) && w=78
+  whiptail --backtitle "$BACKTITLE" --title "$title" \
+    --yes-button "Ano" --no-button "Ne" --yesno "$text" 10 "$w"
+}
+
+prompt_input() {
+  local title="$1" prompt="$2" init="${3-}"
+  update_size
+  local w="$W"
+  (( w > 74 )) && w=74
+  pick --backtitle "$BACKTITLE" --title "$title" \
+    --ok-button "OK" --cancel-button "Zpět" \
+    --inputbox "$prompt" 9 "$w" "$init"
+}
+
+infobox() {
+  whiptail --backtitle "$BACKTITLE" --title "Pracuji…" --infobox "$1" 6 54
+}
+
+# Otevře textový soubor v scrollovatelném textboxu (zalomí na šířku okna).
+show_textbox() {
+  local title="$1" src="$2" wrapped="$TMPDIR/wrapped.txt"
+  update_size
+  local width=$((W - 4))
+  python3 - "$src" "$wrapped" "$width" <<'PY'
+import sys, textwrap
+src, dst, width = sys.argv[1], sys.argv[2], max(20, int(sys.argv[3]))
+try:
+    raw = open(src, encoding="utf-8", errors="replace").read()
+except OSError:
+    raw = ""
+out = []
+for line in raw.splitlines():
+    line = line.expandtabs(4).rstrip()
+    if not line.strip():
+        out.append("")
+        continue
+    stripped = line.lstrip(" ")
+    indent = len(line) - len(stripped)
+    part_width = max(10, width - indent)
+    wrapped = textwrap.wrap(stripped, width=part_width,
+                            break_long_words=True, break_on_hyphens=False)
+    out.extend(" " * indent + w for w in wrapped)
+open(dst, "w", encoding="utf-8").write("\n".join(out) + "\n")
+PY
+  local lines
+  lines=$(wc -l < "$wrapped" 2>/dev/null || echo 0)
+  local -a scroll=()
+  if (( lines > H - 6 )); then
+    scroll=(--scrolltext)
+    title="$title — Tab+Enter zavře"
+  fi
+  whiptail --backtitle "$BACKTITLE" --title "$title" --ok-button "OK" \
+    "${scroll[@]}" --textbox "$wrapped" "$H" "$W" || true
+}
+
+# Výpis queries.json v TSV: id<TAB>name
+list_queries_tsv() {
+  local mode="${1:-all}"
+  python3 - "$DIR/queries.json" "$mode" <<'PY'
+import json, sys
+path, mode = sys.argv[1], sys.argv[2]
+try:
+    data = json.load(open(path, encoding="utf-8"))
+except Exception:
+    sys.exit(0)
+for q in data.get("queries", []):
+    if mode == "enabled" and not q.get("enabled", True):
+        continue
+    qid = str(q.get("id", "")).strip()
+    name = str(q.get("name") or qid).replace("\t", " ").replace("\n", " ").strip()
+    if qid:
+        print(f"{qid}\t{name}")
+PY
+}
+
+# Jedno pole nabídky z offers/<id>.json
+offer_field() {
+  local id="$1" field="$2"
+  python3 - "$DIR/offers/$id.json" "$field" <<'PY'
+import json, sys
+try:
+    o = json.load(open(sys.argv[1], encoding="utf-8"))
+    v = o.get(sys.argv[2]) or ""
+    print(str(v).replace("\n", " ").strip())
+except Exception:
+    print("")
+PY
+}
+
+offer_meta_tsv() {
+  local id="$1"
+  python3 - "$DIR/offers/$id.json" <<'PY'
+import json, sys
+try:
+    o = json.load(open(sys.argv[1], encoding="utf-8"))
+except Exception:
+    o = {}
+def clean(v):
+    return " ".join(str(v or "").split())
+print("\t".join([clean(o.get("title")), clean(o.get("company")),
+                 clean(o.get("location")), clean(o.get("status"))]))
+PY
+}
+
+# ---------------------------------------------------------------- akce nad nabídkou
+
+show_offer_detail() {
+  local id="$1" log="$TMPDIR/show.log"
+  "$JS" show "$id" >"$log" 2>&1 || true
+  show_textbox "Nabídka $id" "$log"
+}
+
+download_offer_detail() {
+  local id="$1" log="$TMPDIR/download.log" rc=0
+  infobox "Stahuji detail $id…"
+  timeout 300 "$JS" download --id "$id" >"$log" 2>&1 || rc=$?
+  if (( rc != 0 )); then
+    printf '\n(exit %s)\n' "$rc" >>"$log"
+  fi
+  show_textbox "Stažení detailu" "$log"
+}
+
+open_offer_url() {
+  local id="$1" url browser=""
+  url="$(offer_field "$id" url)"
+  if [[ -z "$url" ]]; then
+    msg_box "Chyba" "Nabídka nemá URL."
+    return 0
+  fi
+  if [[ -n "${BROWSER:-}" ]]; then
+    browser="$BROWSER"
+  elif command -v chromium >/dev/null 2>&1; then
+    browser="chromium"
+  elif command -v chromium-browser >/dev/null 2>&1; then
+    browser="chromium-browser"
+  elif command -v xdg-open >/dev/null 2>&1; then
+    browser="xdg-open"
+  else
+    msg_box "Chyba" "Nenalezen prohlížeč (chromium / xdg-open)."
+    return 0
+  fi
+  (setsid "$browser" "$url" >/dev/null 2>&1 </dev/null &) || true
+  msg_box "Otevřít v prohlížeči" "Otevírám:
+$url"
+}
+
+add_note() {
+  local id="$1" note
+  note="$(prompt_input "Poznámka — $id" "Text poznámky:" "")" || return 0
+  if [[ -z "${note//[[:space:]]/}" ]]; then
+    msg_box "Poznámka" "Prázdná poznámka — nic se nezměnilo."
+    return 0
+  fi
+  local log="$TMPDIR/note.log"
+  "$JS" note "$id" "$note" >"$log" 2>&1 || true
+  show_textbox "Poznámka" "$log"
+}
+
+respond_offer() {
+  local id="$1" channel text
+  channel="$(choose_menu "Odpověď — $id" "Kanál odpovědi:" 5 \
+    "email" "E-mail" \
+    "telefon" "Telefon" \
+    "portal" "Portál / formulář" \
+    "osobne" "Osobně" \
+    "jine" "Jiný kanál…")" || return 0
+  if [[ "$channel" == "jine" ]]; then
+    channel="$(prompt_input "Kanál" "Zadej název kanálu:" "")" || return 0
+    if [[ -z "${channel//[[:space:]]/}" ]]; then
+      return 0
+    fi
+  fi
+  text="$(prompt_input "Odpověď — $id" "Text / popis odpovědi (nepovinné):" "")" || return 0
+  if ! confirm "Zaznamenat odpověď na $id?
+Kanál: $channel
+Text: ${text:-(žádný)}
+
+Poznámka se uloží jen lokálně, nic se neposílá." "Odpověď"; then
+    return 0
+  fi
+  local log="$TMPDIR/respond.log"
+  "$JS" respond "$id" --channel "$channel" --text "$text" >"$log" 2>&1 || true
+  show_textbox "Odpověď zaznamenána" "$log"
+}
+
+mark_offer() {
+  local id="$1" status note
+  status="$(choose_menu "Stav — $id" "Nový stav nabídky:" 9 \
+    "new" "new — nová" \
+    "seen" "seen — viděná" \
+    "interested" "interested — zajímavá" \
+    "applied" "applied — odeslaná" \
+    "interview" "interview — pohovor" \
+    "rejected" "rejected — zamítnutá" \
+    "ghosted" "ghosted — bez odpovědi" \
+    "accepted" "accepted — přijatá" \
+    "archived" "archived — archivovaná")" || return 0
+  note="$(prompt_input "Změna stavu — $id" "Poznámka ke změně stavu (nepovinné):" "")" || return 0
+  local log="$TMPDIR/mark.log"
+  "$JS" mark "$id" "$status" --note "$note" >"$log" 2>&1 || true
+  show_textbox "Změna stavu" "$log"
+}
+
+offer_actions() {
+  local id="$1" action meta title company loc status header
+  while true; do
+    meta="$(offer_meta_tsv "$id")"
+    IFS=$'\t' read -r title company loc status <<< "$meta"
+    header="[$status] $title — $company ($loc)"
+    MENU_DEFAULT="show"
+    action="$(choose_menu "Akce — $id" "$header" 7 \
+      "show" "Zobrazit detail (celý popis)" \
+      "open" "Otevřít originál v Chromiu" \
+      "fetch" "Stáhnout / aktualizovat detail" \
+      "note" "Přidat poznámku" \
+      "respond" "Zaznamenat odpověď (+ applied)" \
+      "mark" "Změnit stav" \
+      "back" "Zpět na seznam nabídek")" || { MENU_DEFAULT=""; return 0; }
+    MENU_DEFAULT=""
+    case "$action" in
+      show) show_offer_detail "$id" ;;
+      open) open_offer_url "$id" ;;
+      fetch) download_offer_detail "$id" ;;
+      note) add_note "$id" ;;
+      respond) respond_offer "$id" ;;
+      mark) mark_offer "$id" ;;
+      back) return 0 ;;
+    esac
+  done
+}
+
+# ---------------------------------------------------------------- browsing
+
+# Args: popisek filtru + argumenty pro `js list`
+browse_offers() {
+  local label="$1"
+  shift
+  local -a list_args=("$@")
+  local json="$TMPDIR/offers.json" err="$TMPDIR/list.err" default_id=""
+  while true; do
+    if ! "$JS" list --limit 500 --json "${list_args[@]}" >"$json" 2>"$err"; then
+      msg_box "Chyba" "$(cat "$err")"
+      return 0
+    fi
+    local -a items=()
+    local id desc
+    while IFS=$'\t' read -r id desc; do
+      [[ -z "$id" ]] && continue
+      items+=("$id" "$desc")
+    done < <(python3 - "$json" <<'PY'
+import json, sys
+try:
+    offers = json.load(open(sys.argv[1], encoding="utf-8"))
+except Exception:
+    offers = []
+def clean(s):
+    return " ".join(str(s or "").split()).replace("\t", " ")
+for o in offers:
+    oid = clean(o.get("id"))
+    if not oid:
+        continue
+    status = clean(o.get("status"))
+    detail = "✓" if o.get("detail_fetched") else "…"
+    title = clean(o.get("title")) or "(bez názvu)"
+    company = clean(o.get("company"))
+    loc = clean(o.get("location"))
+    desc = f"[{status} {detail}] {title} — {company} ({loc})"
+    print(f"{oid}\t{desc}")
+PY
+    )
+    local count=$(( ${#items[@]} / 2 ))
+    if (( count == 0 )); then
+      msg_box "Nabídky — $label" "Žádné nabídky neodpovídají filtru."
+      return 0
+    fi
+    local sel
+    MENU_DEFAULT="$default_id"
+    sel="$(choose_menu "Nabídky — $label" "Vyber nabídku ($count):" "$count" "${items[@]}")" \
+      || { MENU_DEFAULT=""; return 0; }
+    MENU_DEFAULT=""
+    default_id="$sel"
+    offer_actions "$sel"
+  done
+}
+
+browse_filters() {
+  local choice
+  while true; do
+    MENU_DEFAULT="all"
+    choice="$(choose_menu "Procházet nabídky" "Vyber filtr:" 12 \
+      "all" "Všechny nabídky" \
+      "new" "Jen nové (new)" \
+      "seen" "Viděné (seen)" \
+      "interested" "Zajímavé (interested)" \
+      "applied" "Odeslané (applied)" \
+      "interview" "Pohovor (interview)" \
+      "rejected" "Zamítnuté / bez odpovědi" \
+      "accepted" "Přijaté (accepted)" \
+      "archived" "Archivované (archived)" \
+      "query" "Podle dotazu…" \
+      "text" "Hledat v textu…" \
+      "nodetail" "Jen bez staženého detailu")" \
+      || { MENU_DEFAULT=""; return 0; }
+    MENU_DEFAULT=""
+    local -a args=()
+    local label=""
+    case "$choice" in
+      all)
+        label="Všechny"
+        args=()
+        ;;
+      new|seen|interested|applied|interview|accepted|archived)
+        label="$choice"
+        args=(--status "$choice")
+        ;;
+      rejected)
+        label="Zamítnuté / bez odpovědi"
+        args=(--status rejected ghosted)
+        ;;
+      nodetail)
+        label="Bez detailu"
+        args=(--not-downloaded)
+        ;;
+      query)
+        local -a qitems=()
+        local qid qname qsel
+        while IFS=$'\t' read -r qid qname; do
+          [[ -z "$qid" ]] && continue
+          qitems+=("$qid" "$qname")
+        done < <(list_queries_tsv all)
+        local qcount=$(( ${#qitems[@]} / 2 ))
+        if (( qcount == 0 )); then
+          msg_box "Filtr" "Žádné uložené dotazy."
+          continue
+        fi
+        MENU_DEFAULT=""
+        qsel="$(choose_menu "Filtr podle dotazu" "Vyber dotaz:" "$qcount" "${qitems[@]}")" || continue
+        label="Dotaz: $qsel"
+        args=(--query "$qsel")
+        ;;
+      text)
+        local text
+        text="$(prompt_input "Hledat v textu" "Text (titulek, firma, lokalita, popis):" "")" || continue
+        [[ -z "${text//[[:space:]]/}" ]] && continue
+        label="Text: $text"
+        args=(--text "$text")
+        ;;
+    esac
+    browse_offers "$label" "${args[@]}"
+  done
+}
+
+# ---------------------------------------------------------------- search / download
+
+download_result_box() {
+  local title="$1" log="$2" rc="$3"
+  if (( rc != 0 )); then
+    printf '\n(exit %s)\n' "$rc" >>"$log"
+  fi
+  show_textbox "$title" "$log"
+}
+
+do_download_cmd() {
+  local infotext="$1"
+  shift
+  local log="$TMPDIR/download.log" rc=0
+  infobox "$infotext"
+  timeout 300 "$JS" "$@" >"$log" 2>&1 || rc=$?
+  download_result_box "Stahování detailů" "$log" "$rc"
+}
+
+download_menu() {
+  local choice
+  MENU_DEFAULT="missing"
+  choice="$(choose_menu "Stáhnout detaily" "Co stáhnout?" 3 \
+    "missing" "Chybějící detaily (výchozí)" \
+    "all" "Znovu všechny nabídky (aktualizace)" \
+    "id" "Konkrétní nabídka podle ID")" || { MENU_DEFAULT=""; return 0; }
+  MENU_DEFAULT=""
+  case "$choice" in
+    missing) do_download_cmd "Stahuji chybějící detaily…" download ;;
+    all) do_download_cmd "Aktualizuji všechny detaily…" download --all ;;
+    id)
+      local id
+      id="$(prompt_input "Stáhnout detail" "Zadej ID nabídky (např. jobs-cz-ff7c2cf8):" "")" || return 0
+      [[ -z "${id//[[:space:]]/}" ]] && return 0
+      do_download_cmd "Stahuji detail $id…" download --id "$id"
+      ;;
+  esac
+}
+
+do_search() {
+  local -a items=("__all__" "Všechny zapnuté dotazy")
+  local id name
+  while IFS=$'\t' read -r id name; do
+    [[ -z "$id" ]] && continue
+    items+=("$id" "$name")
+  done < <(list_queries_tsv enabled)
+  local count=$(( ${#items[@]} / 2 ))
+  local sel
+  MENU_DEFAULT="__all__"
+  sel="$(choose_menu "Hledat" "Vyber dotaz:" "$count" "${items[@]}")" \
+    || { MENU_DEFAULT=""; return 0; }
+  MENU_DEFAULT=""
+  local log="$TMPDIR/search.log" rc=0
+  infobox "Hledám nabídky…
+Může to trvat několik desítek sekund."
+  if [[ "$sel" == "__all__" ]]; then
+    timeout 300 "$JS" search >"$log" 2>&1 || rc=$?
+  else
+    timeout 300 "$JS" search "$sel" >"$log" 2>&1 || rc=$?
+  fi
+  download_result_box "Výsledek hledání" "$log" "$rc"
+  if (( rc == 0 )) && ! grep -q "Nových nabídek celkem: 0" "$log"; then
+    if confirm "Stáhnout detaily nových nabídek?" "Po hledání"; then
+      do_download_cmd "Stahuji detaily nových nabídek…" download
+    fi
+  fi
+}
+
+# ---------------------------------------------------------------- info
+
+show_js_text() {
+  local title="$1"
+  shift
+  local log="$TMPDIR/info.log"
+  "$JS" "$@" >"$log" 2>&1 || true
+  show_textbox "$title" "$log"
+}
+
+# ---------------------------------------------------------------- main
+
+main_loop() {
+  local choice
+  while true; do
+    MENU_DEFAULT="browse"
+    choice="$(choose_menu "Hledání práce" "Vyber akci:" 6 \
+      "browse" "Procházet nabídky (detail, URL, poznámka, odpověď, stav)" \
+      "search" "Hledat (spustit uložené dotazy)" \
+      "download" "Stáhnout detaily" \
+      "sources" "Zdroje" \
+      "queries" "Dotazy" \
+      "quit" "Konec")" || { MENU_DEFAULT=""; break; }
+    MENU_DEFAULT=""
+    case "$choice" in
+      browse) browse_filters ;;
+      search) do_search ;;
+      download) download_menu ;;
+      sources) show_js_text "Zdroje" sources ;;
+      queries) show_js_text "Dotazy" queries ;;
+      quit) break ;;
+    esac
+  done
+}
+
+main_loop
+if [[ -t 1 ]]; then
+  clear
+fi

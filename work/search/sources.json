@@ -1,0 +1,13 @@
+{
+  "sources": [
+    {
+      "id": "jobs-cz",
+      "name": "Jobs.cz",
+      "base_url": "https://beta.jobs.cz",
+      "listing_parser": "jobs_cz_beta",
+      "detail_parser": "jsonld_jobposting",
+      "enabled": true,
+      "note": "Public search on beta.jobs.cz"
+    }
+  ]
+}

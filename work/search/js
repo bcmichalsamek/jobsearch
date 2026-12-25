@@ -1,0 +1,695 @@
+#!/usr/bin/env python3
+"""Job-search CLI — databáze zdrojů, dotazů a stažených nabídek.
+
+Data (vše v tomto adresáři):
+  sources.json   zdroje (id, název, parser, base URL)
+  queries.json   uložené dotazy (id, název, URL vyhledávání, source)
+  offers/        stažené nabídky, jeden JSON na nabídku (id = <source>-<advert>)
+
+Příkazy: search, download, list, show, note, respond, mark, sources, queries.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import html
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+OFFERS_DIR = BASE / "offers"
+SOURCES_FILE = BASE / "sources.json"
+QUERIES_FILE = BASE / "queries.json"
+BROWSER_SCRIPT = BASE / "browser_fetch.mjs"
+UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/128.0 Safari/537.36")
+POLITE_SLEEP = 1.0
+
+STATUSES = ["new", "seen", "interested", "applied", "interview",
+            "rejected", "ghosted", "accepted", "archived"]
+
+
+# ---------------------------------------------------------------- helpers
+
+def now() -> str:
+    return dt.datetime.now().astimezone().isoformat(timespec="seconds")
+
+
+def today() -> str:
+    return dt.date.today().isoformat()
+
+
+def load_json(path: Path, default=None):
+    if not path.exists():
+        return default
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def save_json(path: Path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def clean(text: str) -> str:
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = html.unescape(text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def html_to_text(fragment: str) -> str:
+    """Html description -> čitelný prostý text, odstavce a odrážky zachovány."""
+    if not fragment:
+        return ""
+    s = fragment
+    s = re.sub(r"(?i)<br\s*/?>", "\n", s)
+    s = re.sub(r"(?i)</p>", "\n\n", s)
+    s = re.sub(r"(?i)<li[^>]*>", "- ", s)
+    s = re.sub(r"(?i)</li>", "\n", s)
+    s = re.sub(r"(?i)</h[1-6]>", "\n", s)
+    s = re.sub(r"(?i)</(div|tr|section|article|ul|ol|table)>", "\n", s)
+    s = re.sub(r"<[^>]+>", "", s)
+    s = html.unescape(s)
+    s = s.replace("\xa0", " ")
+    lines = [re.sub(r"[ \t]+", " ", ln).strip() for ln in s.splitlines()]
+    out, blank = [], 0
+    for ln in lines:
+        if not ln:
+            blank += 1
+            if blank <= 1 and out:
+                out.append("")
+            continue
+        blank = 0
+        out.append(ln)
+    return "\n".join(out).strip()
+
+
+def wrap(text: str, width: int = 100) -> str:
+    import textwrap
+    out = []
+    for para in text.splitlines():
+        if len(para) <= width:
+            out.append(para)
+        else:
+            out.append(textwrap.fill(para, width=width, subsequent_indent=""))
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------- fetching
+
+def http_get(url: str, timeout: int = 30) -> str:
+    req = urllib.request.Request(url, headers={
+        "User-Agent": UA,
+        "Accept-Language": "cs-CZ,cs;q=0.9,en;q=0.8",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    })
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        data = r.read()
+        charset = r.headers.get_content_charset() or "utf-8"
+        return data.decode(charset, "replace")
+
+
+def browser_get(url: str) -> str:
+    if not BROWSER_SCRIPT.exists():
+        raise RuntimeError("browser_fetch.mjs chybí")
+    res = subprocess.run(["node", str(BROWSER_SCRIPT), url],
+                         capture_output=True, text=True, timeout=120)
+    if res.returncode != 0 or not res.stdout.strip():
+        raise RuntimeError(f"browser fetch selhal ({res.returncode}): {res.stderr.strip()[:300]}")
+    return res.stdout
+
+
+def fetch(url: str) -> str:
+    """HTTP první, při blokaci / chybě fallback na lokální Chromium (playwright)."""
+    if os.environ.get("JOBSEARCH_BROWSER") == "always":
+        return browser_get(url)
+    try:
+        body = http_get(url)
+        if len(body) < 200:
+            raise RuntimeError("příliš krátká odpověď")
+        return body
+    except Exception as exc:  # 403, 429, timeout, … -> zkusit prohlížeč
+        print(f"  http selhal ({exc}); zkouším lokální prohlížeč…", file=sys.stderr)
+        return browser_get(url)
+
+
+# ---------------------------------------------------------------- sources / queries
+
+def load_sources() -> dict:
+    data = load_json(SOURCES_FILE, {"sources": []})
+    return {s["id"]: s for s in data.get("sources", [])}
+
+
+def load_queries_raw() -> dict:
+    return load_json(QUERIES_FILE, {"queries": []})
+
+
+def save_queries_raw(data):
+    save_json(QUERIES_FILE, data)
+
+
+def select_queries(ids: list[str] | None) -> list[dict]:
+    qs = load_queries_raw().get("queries", [])
+    if ids:
+        by_id = {q["id"]: q for q in qs}
+        out = []
+        for i in ids:
+            if i not in by_id:
+                sys.exit(f"neznámý dotaz: {i} (viz: js queries)")
+            out.append(by_id[i])
+        return out
+    return [q for q in qs if q.get("enabled", True)]
+
+
+# ---------------------------------------------------------------- parsers
+
+def parse_jobs_cz_listing(page: str) -> list[dict]:
+    items = []
+    for m in re.finditer(r"<article\b[^>]*>(.*?)</article>", page, re.S):
+        card = m.group(1)
+        um = re.search(r"/nabidka/([0-9a-fA-F-]{36})/", card)
+        if not um:
+            continue
+        ref = um.group(1).lower()
+        tm = re.search(r'data-testid="job-card-title"[^>]*>\s*<a[^>]*>(.*?)</a>', card, re.S)
+        title = clean(tm.group(1)) if tm else ""
+        hm = re.search(r'href="([^"]*nabidka/' + re.escape(ref) + r'/[^"]*)"', card)
+        href = html.unescape(hm.group(1)) if hm else f"/firma/x/nabidka/{ref}/"
+        url = urllib.parse.urljoin("https://beta.jobs.cz/", href)
+        fields = {}
+        for lm in re.finditer(
+                r'accessibility-hidden">([^<:]+?)(?:<!-- -->)?\s*:\s*</span>\s*<span[^>]*>(.*?)<span',
+                card, re.S):
+            label = clean(lm.group(1)).rstrip(":")
+            val = clean(lm.group(2)).strip(" ,;·|")
+            if label and val:
+                fields[label] = val
+        note = re.search(r'StatusNote"[^>]*>.*?<span[^>]*>([^<]+)</span>', card, re.S)
+        items.append({
+            "source_ref": ref,
+            "url": url,
+            "title": title,
+            "company": fields.get("Název firmy", ""),
+            "location": fields.get("Lokalita", ""),
+            "employment_type": fields.get("Typ úvazku", ""),
+            "note": clean(note.group(1)) if note else "",
+        })
+    return items
+
+
+def parse_jsonld_jobposting(page: str) -> dict | None:
+    for m in re.finditer(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', page, re.S):
+        raw = m.group(1).strip()
+        try:
+            data = json.loads(raw)
+        except Exception:
+            continue
+        nodes = data if isinstance(data, list) else [data]
+        for node in nodes:
+            if isinstance(node, dict) and node.get("@type") == "JobPosting":
+                return node
+    return None
+
+
+def jobposting_fields(jp: dict) -> dict:
+    def loc_text(jp):
+        locs = jp.get("jobLocation") or []
+        if isinstance(locs, dict):
+            locs = [locs]
+        parts = []
+        for loc in locs:
+            if not isinstance(loc, dict):
+                continue
+            addr = loc.get("address") or {}
+            if isinstance(addr, dict):
+                city = addr.get("addressLocality") or ""
+                region = addr.get("addressRegion") or ""
+                val = ", ".join(dict.fromkeys(x for x in (city, region) if x))
+                if val and val not in parts:
+                    parts.append(val)
+        return "; ".join(parts)
+
+    def salary_text(jp):
+        bs = jp.get("baseSalary")
+        if not isinstance(bs, dict):
+            return None
+        val = bs.get("value")
+        cur = bs.get("currency", "")
+        if isinstance(val, dict):
+            num = val.get("value") or val.get("minValue")
+            hi = val.get("maxValue")
+            unit = (val.get("unitText") or "").lower()
+            if num is not None and hi and hi != num:
+                s = f"{num}–{hi} {cur}"
+            elif num is not None:
+                s = f"{num} {cur}"
+            else:
+                return None
+            if unit:
+                unit = {"month": "měsíc", "year": "rok", "hour": "hodina",
+                        "week": "týden", "day": "den"}.get(unit, unit)
+                s += f" / {unit}"
+            return s.strip()
+        if val:
+            return f"{val} {cur}".strip()
+        return None
+
+    emp = jp.get("employmentType")
+    if isinstance(emp, list):
+        emp = ", ".join(emp)
+    EMP_MAP = {
+        "FULL_TIME": "Plný úvazek", "PART_TIME": "Zkrácený úvazek",
+        "CONTRACTOR": "Kontrakt / OSVČ", "TEMPORARY": "Dočasná práce",
+        "INTERN": "Stáž", "VOLUNTEER": "Dobrovolník", "PER_DIEM": "DPP/DPČ",
+        "EMPLOYEE": "Zaměstnanec", "OTHER": "Jiné",
+    }
+    if emp:
+        parts = [p.strip() for p in emp.split(",") if p.strip()]
+        emp = ", ".join(dict.fromkeys(EMP_MAP.get(p, p) for p in parts))
+
+    def date_only(v):
+        return v[:10] if isinstance(v, str) and re.match(r"^\d{4}-\d\d-\d\d", v) else v
+
+    org = jp.get("hiringOrganization")
+    company = org.get("name") if isinstance(org, dict) else ""
+
+    return {
+        "title": jp.get("title") or "",
+        "company": company or "",
+        "location": loc_text(jp),
+        "employment_type": emp or "",
+        "salary": salary_text(jp),
+        "posted": date_only(jp.get("datePosted")),
+        "valid_through": date_only(jp.get("validThrough")),
+        "description": html_to_text(jp.get("description") or ""),
+        "jobposting": jp,
+    }
+
+
+LISTING_PARSERS = {"jobs_cz_beta": parse_jobs_cz_listing}
+DETAIL_PARSERS = {"jsonld_jobposting": parse_jsonld_jobposting}
+
+
+# ---------------------------------------------------------------- offers db
+
+def offer_path(offer_id: str) -> Path:
+    return OFFERS_DIR / f"{offer_id}.json"
+
+
+def load_all_offers() -> list[dict]:
+    OFFERS_DIR.mkdir(parents=True, exist_ok=True)
+    offers = []
+    for p in sorted(OFFERS_DIR.glob("*.json")):
+        try:
+            offers.append(json.loads(p.read_text(encoding="utf-8")))
+        except Exception as exc:
+            print(f"  varování: nečitelné {p.name}: {exc}", file=sys.stderr)
+    return offers
+
+
+def save_offer(offer: dict):
+    save_json(offer_path(offer["id"]), offer)
+
+
+def make_offer_id(source_id: str, ref: str) -> str:
+    return f"{source_id}-{ref[:8]}"
+
+
+def find_offer(offers: list[dict], ident: str) -> dict:
+    exact = [o for o in offers if o["id"] == ident]
+    if exact:
+        return exact[0]
+    pre = [o for o in offers if o["id"].startswith(ident) or o.get("source_ref", "").startswith(ident)]
+    if not pre:
+        sys.exit(f"nabídka nenalezena: {ident}")
+    if len(pre) > 1:
+        sys.exit("nejednoznačné id: " + ", ".join(o["id"] for o in pre))
+    return pre[0]
+
+
+# ---------------------------------------------------------------- commands
+
+def cmd_search(args) -> int:
+    sources = load_sources()
+    queries = select_queries(args.queries)
+    if not queries:
+        sys.exit("žádné dotazy (viz: js queries)")
+    raw_queries = load_queries_raw()
+    by_id = {q["id"]: q for q in raw_queries.get("queries", [])}
+    offers = load_all_offers()
+    by_key = {(o["source"], o.get("source_ref")): o for o in offers}
+
+    total_new = 0
+    for q in queries:
+        src = sources.get(q["source"])
+        if not src:
+            print(f"[{q['id']}] neznámý zdroj {q['source']} — přeskakuji")
+            continue
+        if not src.get("enabled", True):
+            print(f"[{q['id']}] zdroj {q['source']} je vypnutý — přeskakuji")
+            continue
+        parser = LISTING_PARSERS.get(src.get("listing_parser", ""))
+        if not parser:
+            print(f"[{q['id']}] zdroj {q['source']} nemá parser — přeskakuji")
+            continue
+        pages = args.pages or q.get("max_pages", 1)
+        q_new = q_items = 0
+        seen_refs: set[str] = set()
+        for page_no in range(1, pages + 1):
+            url = q["url"]
+            if page_no > 1:
+                url += ("&" if "?" in url else "?") + f"page={page_no}"
+            try:
+                page = fetch(url)
+            except Exception as exc:
+                print(f"[{q['id']}] chyba stránky {page_no}: {exc}")
+                break
+            items = parser(page)
+            items = [it for it in items if it["source_ref"] not in seen_refs]
+            if not items:
+                break
+            seen_refs.update(it["source_ref"] for it in items)
+            q_items += len(items)
+            for it in items:
+                key = (q["source"], it["source_ref"])
+                o = by_key.get(key)
+                if o is None:
+                    o = {
+                        "id": make_offer_id(q["source"], it["source_ref"]),
+                        "source": q["source"],
+                        "source_ref": it["source_ref"],
+                        "url": it["url"],
+                        "title": it["title"],
+                        "company": it["company"],
+                        "location": it["location"],
+                        "employment_type": it["employment_type"],
+                        "salary": None,
+                        "posted": None,
+                        "valid_through": None,
+                        "listing_note": it.get("note", ""),
+                        "first_seen": today(),
+                        "last_seen": today(),
+                        "queries": [q["id"]],
+                        "status": "new",
+                        "detail_fetched": False,
+                        "downloaded_at": None,
+                        "description": "",
+                        "notes": [],
+                        "responses": [],
+                        "status_history": [],
+                    }
+                    by_key[key] = o
+                    offers.append(o)
+                    q_new += 1
+                    total_new += 1
+                else:
+                    o["last_seen"] = today()
+                    for k in ("url", "title", "company", "location", "employment_type"):
+                        if it.get(k) and it[k] != o.get(k):
+                            o[k] = it[k]
+                    if q["id"] not in o.setdefault("queries", []):
+                        o["queries"].append(q["id"])
+                save_offer(o)
+            time.sleep(POLITE_SLEEP)
+        if q["id"] in by_id:
+            by_id[q["id"]]["last_run"] = now()
+            by_id[q["id"]]["last_found"] = q_items
+            by_id[q["id"]]["last_new"] = q_new
+        print(f"[{q['id']}] {q_items} nabídek, nových: {q_new}")
+    save_queries_raw(raw_queries)
+    print(f"Hotovo. Nových nabídek celkem: {total_new}")
+    return 0
+
+
+def cmd_download(args) -> int:
+    sources = load_sources()
+    offers = load_all_offers()
+    if args.id:
+        offers = [find_offer(offers, args.id)]
+    if args.queries:
+        qs = set(args.queries)
+        offers = [o for o in offers if qs & set(o.get("queries", []))]
+    if args.all:
+        todo = offers
+    else:
+        todo = [o for o in offers if not o.get("detail_fetched")]
+    print(f"Ke stažení detailů: {len(todo)}")
+    ok = fail = 0
+    for o in todo:
+        src = sources.get(o["source"], {})
+        parser = DETAIL_PARSERS.get(src.get("detail_parser", ""))
+        if not parser:
+            print(f"  {o['id']}: zdroj nemá detail parser")
+            continue
+        try:
+            page = fetch(o["url"])
+            jp = parser(page)
+            if not jp:
+                raise RuntimeError("na stránce není JSON-LD JobPosting")
+            fields = jobposting_fields(jp)
+            for k in ("title", "company", "location", "employment_type", "salary",
+                      "posted", "valid_through", "description", "jobposting"):
+                if fields.get(k):
+                    o[k] = fields[k]
+            o["detail_fetched"] = True
+            o["downloaded_at"] = now()
+            o.pop("detail_error", None)
+            save_offer(o)
+            ok += 1
+            print(f"  ok  {o['id']}  {o['title']} — {o.get('company', '')}")
+        except Exception as exc:
+            o["detail_error"] = str(exc)
+            o["downloaded_at"] = now()
+            save_offer(o)
+            fail += 1
+            print(f"  ERR {o['id']}: {exc}", file=sys.stderr)
+        time.sleep(POLITE_SLEEP)
+    print(f"Staženo: {ok}, chyb: {fail}")
+    return 0 if fail == 0 else 1
+
+
+def print_offer_table(offers: list[dict]):
+    if not offers:
+        print("(žádné nabídky)")
+        return
+    for o in offers:
+        done = "✓" if o.get("detail_fetched") else " "
+        loc = (o.get("location") or "")[:24]
+        comp = (o.get("company") or "")[:26]
+        print(f"{o['id']:<24} {o.get('status',''):<10} {done} {o.get('first_seen','')}  "
+              f"{o.get('title','')[:48]:<48} | {comp:<26} | {loc}")
+
+
+def cmd_list(args) -> int:
+    offers = load_all_offers()
+    if args.status:
+        offers = [o for o in offers if o.get("status") in set(args.status)]
+    if args.source:
+        offers = [o for o in offers if o["source"] == args.source]
+    if args.query:
+        offers = [o for o in offers if args.query in o.get("queries", [])]
+    if args.text:
+        t = args.text.lower()
+        offers = [o for o in offers
+                  if t in (o.get("title", "") + " " + o.get("company", "") + " " + o.get("location", "") + " "
+                           + o.get("description", "")).lower()]
+    if args.not_downloaded:
+        offers = [o for o in offers if not o.get("detail_fetched")]
+    offers.sort(key=lambda o: (o.get("first_seen") or "", o["id"]), reverse=True)
+    if args.limit:
+        offers = offers[:args.limit]
+    if args.json:
+        print(json.dumps(offers, ensure_ascii=False, indent=2))
+        return 0
+    print_offer_table(offers)
+    print(f"\n{len(offers)} nabídek")
+    return 0
+
+
+def cmd_show(args) -> int:
+    offers = load_all_offers()
+    o = find_offer(offers, args.id)
+    print(f"ID:       {o['id']}   status: {o.get('status')}")
+    print(f"Titulek:  {o.get('title', '')}")
+    print(f"Firma:    {o.get('company', '')}")
+    print(f"Lokalita: {o.get('location', '')}")
+    if o.get("employment_type"):
+        print(f"Úvazek:   {o['employment_type']}")
+    if o.get("salary"):
+        print(f"Plat:     {o['salary']}")
+    if o.get("posted"):
+        print(f"Vypsáno:  {o['posted']}")
+    if o.get("valid_through"):
+        print(f"Platí do: {o['valid_through']}")
+    print(f"URL:      {o.get('url', '')}")
+    print(f"Dotazy:   {', '.join(o.get('queries', []))}")
+    print(f"Viděno:   poprvé {o.get('first_seen')}, naposledy {o.get('last_seen')}"
+          + (f", detail {o.get('downloaded_at')}" if o.get("detail_fetched") else " (detail nestáhnut)"))
+    if o.get("notes"):
+        print("\nPoznámky:")
+        for n in o["notes"]:
+            print(f"  {n.get('at', '')}  {n.get('text', '')}")
+    if o.get("responses"):
+        print("\nOdpovědi:")
+        for r in o["responses"]:
+            print(f"  {r.get('at', '')}  [{r.get('channel', '')}] {r.get('text', '')}")
+    if o.get("status_history"):
+        print("\nHistorie stavu:")
+        for h in o["status_history"]:
+            print(f"  {h.get('at', '')}  {h.get('from', '-')} -> {h.get('to', '')}"
+                  + (f"  ({h['note']})" if h.get("note") else ""))
+    if o.get("description"):
+        print("\n" + "-" * 80)
+        print(wrap(o["description"]))
+    else:
+        print("\n(žádný popis — spusť: js download " + o["id"] + ")")
+    if o.get("detail_error"):
+        print(f"\nChyba detailu: {o['detail_error']}", file=sys.stderr)
+    return 0
+
+
+def cmd_note(args) -> int:
+    offers = load_all_offers()
+    o = find_offer(offers, args.id)
+    text = " ".join(args.text).strip()
+    if not text:
+        sys.exit("chybí text poznámky")
+    o.setdefault("notes", []).append({"at": now(), "text": text})
+    save_offer(o)
+    print(f"{o['id']}: poznámka přidána")
+    return 0
+
+
+def cmd_respond(args) -> int:
+    offers = load_all_offers()
+    o = find_offer(offers, args.id)
+    new_status = args.status
+    if not new_status:
+        new_status = "applied" if o.get("status") in ("new", "seen", "interested") else o.get("status")
+    o.setdefault("responses", []).append({
+        "at": now(),
+        "channel": args.channel or "",
+        "text": args.text or "",
+    })
+    if new_status and new_status != o.get("status"):
+        set_status(o, new_status, note=f"odpověno ({args.channel or 'bez kanálu'})")
+    save_offer(o)
+    print(f"{o['id']}: odpověď zaznamenána, status {o.get('status')}")
+    return 0
+
+
+def set_status(o: dict, status: str, note: str = ""):
+    old = o.get("status")
+    o["status"] = status
+    o.setdefault("status_history", []).append({"at": now(), "from": old, "to": status, "note": note})
+
+
+def cmd_mark(args) -> int:
+    if args.status not in STATUSES:
+        sys.exit("neznámý status: " + args.status + " (povolené: " + ", ".join(STATUSES) + ")")
+    offers = load_all_offers()
+    o = find_offer(offers, args.id)
+    if o.get("status") == args.status and not args.note:
+        print(f"{o['id']}: už je {args.status}")
+        return 0
+    set_status(o, args.status, note=args.note or "")
+    if args.note:
+        o.setdefault("notes", []).append({"at": now(), "text": args.note})
+    save_offer(o)
+    print(f"{o['id']}: {args.status}")
+    return 0
+
+
+def cmd_sources(args) -> int:
+    for s in load_sources().values():
+        on = "" if s.get("enabled", True) else "  (vypnuto)"
+        print(f"{s['id']:<14} {s.get('name',''):<20} {s.get('base_url','')}{on}")
+        if s.get("note"):
+            print(f"               {s['note']}")
+    return 0
+
+
+def cmd_queries(args) -> int:
+    for q in load_queries_raw().get("queries", []):
+        on = "" if q.get("enabled", True) else " (vypnuto)"
+        print(f"{q['id']:<16} {q.get('name','')}{on}")
+        print(f"                 {q['url']}")
+        if q.get("last_run"):
+            print(f"                 naposledy {q['last_run']}: nalezeno {q.get('last_found', 0)}, nových {q.get('last_new', 0)}")
+    return 0
+
+
+# ---------------------------------------------------------------- cli
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="js", description="Job search — zdroje, dotazy, nabídky")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    s = sub.add_parser("search", help="projít dotazy a najít nové nabídky")
+    s.add_argument("queries", nargs="*", help="id dotazů (prázdné = všechny zapnuté)")
+    s.add_argument("--pages", type=int, help="max stránek na dotaz (přebije max_pages v dotazu)")
+    s.set_defaults(func=cmd_search)
+
+    s = sub.add_parser("download", help="stáhnout detaily nabídek, které ještě nemají detail")
+    s.add_argument("queries", nargs="*", help="jen nabídky z těchto dotazů")
+    s.add_argument("--id", help="jen konkrétní nabídka")
+    s.add_argument("--all", action="store_true", help="stáhnout znovu i už stažené")
+    s.set_defaults(func=cmd_download)
+
+    s = sub.add_parser("list", help="prohlížet nabídky")
+    s.add_argument("--status", nargs="+", help="filtr stavu")
+    s.add_argument("--source", help="filtr zdroje")
+    s.add_argument("--query", help="filtr dotazu")
+    s.add_argument("--text", help="text ve titulku/firmě/popisu")
+    s.add_argument("--limit", type=int, default=50)
+    s.add_argument("--not-downloaded", action="store_true", help="jen nabídky bez staženého detailu")
+    s.add_argument("--json", action="store_true", help="vytisknout JSON")
+    s.set_defaults(func=cmd_list)
+
+    s = sub.add_parser("show", help="detail jedné nabídky")
+    s.add_argument("id")
+    s.set_defaults(func=cmd_show)
+
+    s = sub.add_parser("note", help="přidat poznámku k nabídce")
+    s.add_argument("id")
+    s.add_argument("text", nargs="+")
+    s.set_defaults(func=cmd_note)
+
+    s = sub.add_parser("respond", help="zaznamenat odpověď na nabídku (posun na applied)")
+    s.add_argument("id")
+    s.add_argument("--text", default="", help="text/popis odpovědi")
+    s.add_argument("--channel", default="", help="email / telefon / portál / …")
+    s.add_argument("--status", help="nový stav (výchozí applied)")
+    s.set_defaults(func=cmd_respond)
+
+    s = sub.add_parser("mark", help="nastavit stav nabídky")
+    s.add_argument("id")
+    s.add_argument("status", choices=STATUSES)
+    s.add_argument("--note", default="", help="poznámka k přechodu")
+    s.set_defaults(func=cmd_mark)
+
+    s = sub.add_parser("sources", help="vypsat zdroje")
+    s.set_defaults(func=cmd_sources)
+
+    s = sub.add_parser("queries", help="vypsat dotazy")
+    s.set_defaults(func=cmd_queries)
+
+    return p
+
+
+def main() -> int:
+    args = build_parser().parse_args()
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
