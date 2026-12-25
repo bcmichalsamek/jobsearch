@@ -6,6 +6,6 @@
 node_modules/
 __pycache__/
 
-# Downloaded job offers are local data, not source files
-work/search/offers/*.json
+# Downloaded job offers are local data, not source files (except demo data tracked in git)
+# work/search/offers/*.json
 work/search/offers/*.tmp
