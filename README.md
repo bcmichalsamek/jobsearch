@@ -3,6 +3,8 @@
 Nástroj pro ukládání a vyhledávání pracovních nabídek. Všechna data jsou uložena jako
 JSON soubory v adresáři `work/search/` — žádná externí databáze.
 
+[![TUI recording](work/search/jobsearch_tui.gif)](work/search/jobsearch_tui.gif)** — Terminální záznam provozování TUI (původní záznam pro referenci)
+  
 ## Struktura
 
 | Soubor | Co je uvnitř |
@@ -155,8 +157,7 @@ v lokálním Chromiu (snap, headless, playwright). Vynutit prohlížeč lze
 
 ### Cast recordings (asciinema)
 
-- **[Demo recording](work/search/jobsearch_demo.cast)** — Záznam spouštění dotazů a správy nabídek přes CLI
-- **[TUI recording](work/search/jobsearch_tui.cast)** — Terminální záznam provozování TUI (původní záznam pro referenci)
+- **[TUI recording](work/search/jobsearch_tui.gif)** — Terminální záznam provozování TUI (původní záznam pro referenci)
 
 ## Instalace OpenCode příkazů a skill
 
