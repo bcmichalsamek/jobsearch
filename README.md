@@ -3,7 +3,9 @@
 Nástroj pro ukládání a vyhledávání pracovních nabídek. Všechna data jsou uložena jako
 JSON soubory v adresáři `work/search/` — žádná externí databáze.
 
-[![TUI recording](work/search/jobsearch_tui.gif)](work/search/jobsearch_tui.gif)** — Terminální záznam provozování TUI (původní záznam pro referenci)
+Vytvořeno pomocí OpenCode a opensource cloud modelu DeepSeek během 15 minut s použitím 3 promptů, kromě praktického využití autorem demonstruje funkční rozdělení na výkonnou cli + samostatnou tui + integraci cli s AI modelem pomocí /commands a skill.
+
+[![TUI recording](work/search/jobsearch_tui.gif)](work/search/jobsearch_tui.gif)** — Záznam terminálového TUI v akci
   
 ## Struktura
 
