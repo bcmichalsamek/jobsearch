@@ -3,6 +3,8 @@
 Nástroj pro ukládání a vyhledávání pracovních nabídek. Všechna data jsou uložena jako
 JSON soubory v adresáři `work/search/` — žádná externí databáze.
 
+Základní funkčnost je realizována kompletně v cli skriptu, tento je dále používán tui aplikací pro pohodlnou práci s databází, ale také integrován pro přímé použití v AI - model přímo vidí nabídky a může je třeba přehledně kategorizovat, navrhnout a označit pro mne zajímavé atd. 
+
 Vytvořeno pomocí OpenCode a opensource cloud modelu DeepSeek během 15 minut s použitím 3 promptů, kromě praktického využití autorem demonstruje funkční rozdělení na výkonnou cli + samostatnou tui + integraci cli s AI modelem pomocí /commands a skill.
 
 [![TUI recording](work/search/jobsearch_tui.gif)](work/search/jobsearch_tui.gif)** — Záznam terminálového TUI v akci
